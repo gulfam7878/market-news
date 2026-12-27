@@ -89,6 +89,22 @@
    "company": "Lifecore Biomedical",
    "filed": "2026-12-23",
    "filing": "0001140361-26-049466"
+  },
+  {
+   "kind": "ceo",
+   "date": "2027-02-01",
+   "ticker": "ALB",
+   "company": "Albemarle Corporation",
+   "filed": "2026-09-03",
+   "filing": "0001140361-26-035623"
+  },
+  {
+   "kind": "ceo",
+   "date": "2027-02-10",
+   "ticker": "HAL",
+   "company": "Halliburton",
+   "filed": "2026-12-02",
+   "filing": "0000045012-26-000077"
   }
  ]
 }

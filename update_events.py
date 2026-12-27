@@ -8,7 +8,7 @@ import csv, datetime as D, io, json, re, sys, time, urllib.parse, urllib.request
 UA = {'User-Agent': 'market-news-calendar/1.0'}
 SEARCH = 'https://efts.sec.gov/LATEST/search-index?'
 SP500 = 'https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv'
-AHEAD = 35  # days
+AHEAD = 50  # days
 CEO = ['Chief Executive Officer effective {}', 'Chief Executive Officer effective as of {}',
        'Chief Executive Officer of the Company effective {}', 'Chief Executive Officer of the Company effective as of {}']
 CLOSE = ['expected to close on {}', 'expected to close on or about {}', 'merger to close on {}', 'merger to close on or about {}', 'merger will close on {}',

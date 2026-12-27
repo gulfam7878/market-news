@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Upcoming stock news</title>
-<meta name="claude:search" content="Simple list of US stocks and indexes with scheduled news in the next month, on four pages of eight days each: earnings, economic data, Fed news, mergers, FDA drug decisions, tariffs and CEO changes. Today is on top, then tomorrow and each day after, and the list moves forward by itself. Each item shows the news and why a good or bad outcome could lift or hurt the stock. A button at the top switches between English and Hindi. Two more tabs show a live US economic calendar and past stock news. Black screen with glossy glass icons, Indian time, no prices. Also: earnings calendar, catalyst calendar.">
+<meta name="claude:search" content="Simple list of US stocks and indexes with scheduled news in the next seven weeks, on six pages of eight days each: earnings, economic data, Fed news, mergers, FDA drug decisions, tariffs and CEO changes. Today is on top, then tomorrow and each day after, and the list moves forward by itself. Each item shows the news and why a good or bad outcome could lift or hurt the stock. A button at the top switches between English and Hindi. A second tab lists only company results for the next month. Two more tabs show a live US economic calendar and past stock news. Black screen with glossy glass icons, Indian time, no prices. Also: earnings calendar, catalyst calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+Devanagari:wght@400..800&display=swap">
 <style>
@@ -27,13 +27,13 @@ h3{font-size:18px;line-height:1.25;font-weight:700}.nw{font-weight:600;margin-to
 button{font:inherit;font-weight:600;color:inherit;width:100%;min-height:52px;margin-top:10px;cursor:pointer}button:active{background:#ffffff33}:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-top:16px}.seg button{margin:0;min-height:46px;border:0;border-radius:14px;background:none}.seg [aria-pressed=true]{background:linear-gradient(#fff,#d3d9e3);color:#000}
 .wg{height:75vh;min-height:520px;overflow:hidden;margin-top:12px}.wg iframe{display:block;color-scheme:light}[hidden]{display:none!important}
-#seg{grid-template-columns:repeat(3,minmax(0,1fr))}#seg button{padding:0 4px;font-size:15px}
+#seg{grid-template-columns:repeat(4,minmax(0,1fr))}#seg button{padding:0 3px;font-size:15px;line-height:1.2}
 header{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-items:flex-end;gap:12px}header>div:first-child{flex:1 1 300px}#lang{flex:0 0 176px;margin:0 0 0 auto}#lang button{min-height:44px;font-size:15px;padding:0 8px}:lang(hi) h1{line-height:1.25}:lang(hi) h1+.dim{margin-top:2px}
-.pg{display:flex;gap:6px;margin-top:24px}.pg button{margin:0;min-height:48px;flex:1 1 44px;padding:0 4px;border-radius:14px;font-size:15px}.pg .nx{flex:2 1 66px}.pg [aria-current]{background:linear-gradient(#fff,#d3d9e3);color:#000}.pg :disabled{opacity:.4;cursor:default}
+.pg{display:flex;gap:6px;margin-top:24px}.pg button{margin:0;min-height:48px;flex:1 1 30px;padding:0 2px;border-radius:14px;font-size:15px}.pg .nx{flex:2 1 50px}.pg [aria-current]{background:linear-gradient(#fff,#d3d9e3);color:#000}.pg :disabled{opacity:.4;cursor:default}
 .none{padding:16px;color:var(--dim)}.ft{margin-top:32px;font-size:15px}
 </style></head><body><main>
 <header><div><h1 data-en="Upcoming stock news">Upcoming stock news</h1><p class="dim" id="sub"></p></div><div class="gl seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en" aria-pressed="true">English</button><button data-l="hi" lang="hi" aria-pressed="false">हिंदी</button></div></header>
-<div class="gl seg" id="seg"><button data-v="news" aria-pressed="true" data-en="Stock news">Stock news</button><button data-v="live" aria-pressed="false" data-en="Live calendar">Live calendar</button><button data-v="hot" aria-pressed="false" data-en="Past news">Past news</button></div>
+<div class="gl seg" id="seg"><button data-v="news" aria-pressed="true" data-en="All news">All news</button><button data-v="res" aria-pressed="false" data-en="Stock results">Stock results</button><button data-v="live" aria-pressed="false" data-en="Live calendar">Live calendar</button><button data-v="hot" aria-pressed="false" data-en="Past news">Past news</button></div>
 <section id="live" hidden><p class="dim" style="margin-top:14px" data-en="US economic news that moves the indexes. It updates by itself.">US economic news that moves the indexes. It updates by itself.</p><div class="gl wg"></div><p class="dim lm" style="margin-top:10px" data-en="Loading. This needs the internet.">Loading. This needs the internet.</p></section>
 <section id="hot" hidden><p class="dim" style="margin-top:14px" data-en="News that is already out. Use it to see how stocks reacted. It updates by itself.">News that is already out. Use it to see how stocks reacted. It updates by itself.</p><div class="gl wg"></div><p class="dim lm" style="margin-top:10px" data-en="Loading. This needs the internet.">Loading. This needs the internet.</p></section>
 <section id="news"><div class="key" id="key"><p class="dim" data-en="How much the news usually moves the price, up or down. Tap one to see only that news.">How much the news usually moves the price, up or down. Tap one to see only that news.</p><button class="gl" data-f="1" aria-pressed="false"><i class="mk m1"></i><b data-en="Small">Small</b></button><button class="gl" data-f="2" aria-pressed="false"><i class="mk m2"></i><b data-en="Medium">Medium</b></button><button class="gl" data-f="3" aria-pressed="false"><i class="mk m3"></i><b data-en="Big">Big</b></button><button class="gl" data-f="4" aria-pressed="false">⚡ <b data-en="Can surprise">Can surprise</b></button></div><div id="list"></div><nav class="pg" id="pg"></nav>
@@ -41,7 +41,7 @@ header{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-i
 <p class="dim ft" data-en="Arrows and marks show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.">Arrows and marks show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.</p></section>
 </main>
 <script>{
-const UPDATED='2026-12-27',DAYS=8,PAGES=4; // each page shows 8 days counted from today, so four pages cover a month
+const UPDATED='2026-12-27',DAYS=8,PAGES=6,RDAYS=35; // each page shows 8 days counted from today, so six pages cover about seven weeks. Stock results show 35 days in one list
 // Economic news moves the whole market. Lists: [date, New York time, news, forecast, previous, kind, big]
 const K={
 infl:{c:'#b3261e',s:'<path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>'},
@@ -338,7 +338,7 @@ fed:['The Fed sounds softer on rates. Cheaper loans help companies.','The Fed so
 gdp:['Good growth while prices rise slowly.','Weak growth, or prices rising fast.']};
 // Hindi text. tr() returns the English text when a translation is missing
 const HI={
-'Upcoming stock news':'आने वाली शेयर खबरें','Stock news':'शेयर खबरें','Live calendar':'लाइव कैलेंडर','Today':'आज','Tomorrow':'कल','No scheduled news.':'कोई खबर तय नहीं है।',
+'Upcoming stock news':'आने वाली शेयर खबरें','All news':'सभी खबरें','Stock results':'शेयर नतीजे','Results expected, day not announced yet':'नतीजे आने हैं, पर दिन अभी नहीं बताया','Each one moves into the list above by itself once the company names the day.':'कंपनी दिन बताएगी, तो वह अपने आप ऊपर वाली सूची में आ जाएगी।','No such results in the next month.':'अगले एक महीने में ऐसे कोई नतीजे नहीं हैं।','Live calendar':'लाइव कैलेंडर','Today':'आज','Tomorrow':'कल','No scheduled news.':'कोई खबर तय नहीं है।',
 'Time not announced':'समय अभी नहीं बताया','Estimated date':'तारीख अनुमानित है','May go up if':'चढ़ सकता है अगर','May go down if':'गिर सकता है अगर','Quarterly results':'तिमाही नतीजे',
 'US economic news that moves the indexes. It updates by itself.':'अमेरिका की आर्थिक खबरें, जो इंडेक्स को हिलाती हैं। यह अपने आप अपडेट होता है और अंग्रेज़ी में है।',
 'Arrows and marks show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.':'तीर और निशान बताते हैं कि क्या हो सकता है, यह नहीं कि होगा ही। दाम उल्टी तरफ़ भी जा सकता है, इसलिए सिर्फ़ इसके भरोसे ट्रेड न करें।',
@@ -587,15 +587,18 @@ let flt=0;const hit=v=>!flt||(flt===4?!!shock(v):v.mk?ISIZE[bare(v.news)].includ
 $('key').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=flt===+b.dataset.f?0:+b.dataset.f;for(const x of $('key').querySelectorAll('button'))x.setAttribute('aria-pressed',+x.dataset.f===flt);draw()};
 let last='',lastPg='';
 let page=0;
-function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),from=day(page*DAYS),end=day(page*DAYS+DAYS-1),G=new Map(flt||page?[]:[[d0,[]],[d1,[]]]);
- for(const v of all.filter(v=>v.ok&&hit(v)&&v.end>now&&v.k<=end&&(!page||v.k>=from)).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
+function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),R=view==='res',from=day(R?0:page*DAYS),end=day(R?RDAYS:page*DAYS+DAYS-1),G=new Map(R||flt||page?[]:[[d0,[]],[d1,[]]]);
+ for(const v of all.filter(v=>v.ok&&hit(v)&&(!R||v.news==='Quarterly results')&&v.end>now&&v.k<=end&&(R||!page||v.k>=from)).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
  const nice=(k,o)=>ist(o,new Date(k+'T12:00:00+05:30'));
  $('sub').textContent=lang==='hi'?`${nice(from,{day:'numeric',month:'short'})} से ${nice(end,{day:'numeric',month:'short'})} तक, भारतीय समय`:`${nice(from,{day:'numeric',month:'short'})} to ${nice(end,{day:'numeric',month:'short'})}, Indian time`;
- const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'});
-  return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${a.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>`}).join('')||`<p class="none">${tr('No such news on this page. Try the next one.')}</p>`;
+ let h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'});
+  return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${a.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>`}).join('')||`<p class="none">${tr(R?'No such results in the next month.':'No such news on this page. Try the next one.')}</p>`;
+ // Results tab: companies due in this period that have not named the day are listed by name only, never under a day
+ const wait=R&&!flt?[...new Set(all.filter(v=>!v.ok&&v.news==='Quarterly results'&&v.k>=d0&&v.k<=end).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n)).map(v=>v.n))]:[];
+ h+=wait.length?`<h2>${tr('Results expected, day not announced yet')}</h2><div class="gl it"><p>${wait.map(esc).join(', ')}</p><p class="tm" style="margin-top:8px">${tr('Each one moves into the list above by itself once the company names the day.')}</p></div>`:'';
  if(h!==last)$('list').innerHTML=last=h;
  const pg=`<button class="gl nx" data-p="${page-1}" aria-label="${tr('Previous page')}"${page?'':' disabled'}>${tr('Back')}</button>${Array.from({length:PAGES},(_,i)=>`<button class="gl" data-p="${i}" aria-label="${tr('Page')} ${i+1}"${i===page?' aria-current="page"':''}>${i+1}</button>`).join('')}<button class="gl nx" data-p="${page+1}" aria-label="${tr('Next page')}"${page<PAGES-1?'':' disabled'}>${tr('Next')}</button>`;
- if(pg!==lastPg)$('pg').innerHTML=lastPg=pg;
+ if(pg!==lastPg)$('pg').innerHTML=lastPg=pg;$('pg').hidden=R;
  const hi=lang==='hi',day2=s=>nice(key(new Date(s)),{day:'numeric',month:'long'}),row=(s,a,b)=>s?(hi?`${b}, ${day2(s)}`:`${a}, ${day2(s)}`):'',L=[row(stamp,'company results (OhEarningsCal)','कंपनियों के नतीजे (OhEarningsCal)'),row(live2.ec&&live2.ec.at,'economic news (Compass Economic Calendar)','आर्थिक खबरें (Compass Economic Calendar)'),row(live2.fda&&live2.fda.at,'FDA decisions (NewScience, CC BY 4.0)','FDA के फैसले (NewScience, CC BY 4.0)'),row(live2.ev&&live2.ev.at,'CEO changes and merger closings (SEC filings)','CEO बदलाव और विलय की तारीखें (SEC के कागज़)')].filter(Boolean).join('; '),ck=nice(UPDATED,{day:'numeric',month:'long',year:'numeric'});
  $('old').textContent=hi?(L?`ये अपने आप अपडेट होती हैं: ${L}। `:'')+`बाकी तारीखें, जैसे वोट, टैरिफ और इवेंट, ${ck} को जाँची गईं और खुद अपडेट नहीं होतीं।`:(L?`These update by themselves: ${L}. `:'')+`Other dates, such as votes, tariffs and events, were checked on ${ck} and do not update by themselves.`}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);draw()}};paint();
@@ -607,7 +610,7 @@ function live(id){const L=LIVE[id];if(!L||Date.now()-(L.at||0)<18e5)return;L.at=
  s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${L.w}.js`;s.async=true;s.textContent=JSON.stringify({colorTheme:'dark',isTransparent:true,locale:'en',width:'100%',height:'100%',...L.c});
  s.onload=()=>say(L.by);s.onerror=()=>{L.at=0;say('This could not load. Check the internet, then tap the tab again.')};c.append(d,s);$(id).querySelector('.wg').replaceChildren(c)}
 let view='news';
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('seg').children){x.setAttribute('aria-pressed',x===b);$(x.dataset.v).hidden=x!==b}live(view)};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('seg').children)x.setAttribute('aria-pressed',x===b);for(const s of ['news','live','hot'])$(s).hidden=s!==(view==='res'?'news':view);draw();live(view)};
 setInterval(()=>{if(!document.hidden)live(view)},6e4);
 draw();refresh();refresh2();setInterval(()=>{draw();if(!document.hidden){refresh();refresh2()}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();refresh();refresh2()}});
 }</script></body></html>
