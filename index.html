@@ -269,19 +269,19 @@ const S=`12-29|TAYD|Taylor Devices|0.94|E
 const T={JPM:'06:45',MS:'07:30',C:'08:00',GS:'07:30',NFLX:'16:01',COF:'16:05',TMUS:'16:05',STZ:'a',AAPL:'a',MSFT:'a',TSLA:'a',META:'a',GOOGL:'a',AMZN:'a',NVDA:'a',AMD:'a',PLTR:'a'};
 const BIG=new Set('JPM BAC GS MS C WFC NFLX TSLA MSFT META AAPL GOOGL AMZN NVDA AMD INTC V MA UNH JNJ XOM LLY PLTR IBM BA WMT DIS COIN KO QCOM'.split(' '));
 // Other announcements: [date, New York time, ticker or @kind, company, news, sure, good, bad]
-// sure: 1 confirmed, 0 estimated, 2 a deadline (the news can come earlier). Checked against company or government statements
+// sure: 1 day stated by the company or government, 0 only a guess (not shown), 2 a deadline (the news can come earlier). Checked against company or government statements
 const DEAL=['The deal closes on time and brings the savings that were promised.','The deal is delayed, or costs more than planned.'],
 VOTE=['Shareholders say yes, and the deal moves ahead.','They say no or the vote is delayed, so the deal may fail.'],
 DRUG=['The FDA approves it. New sales can start, and the stock can jump.','The FDA rejects it or asks for more data. The stock can fall sharply.'],
 BOSS=['The new CEO sets a clear plan that investors like.','Investors worry about a change of direction.'];
 const A=[
-['2027-01-01','','EQH','Equitable and Corebridge','Merger expected to close',0,...DEAL],
+['2027-01-01','','EQH','Equitable and Corebridge','Merger expected to close',1,...DEAL],
 ['2027-01-01','','SYK','Stryker','New CEO takes over',1,...BOSS],
 ['2027-01-01','','GD','General Dynamics','New CEO takes over',1,...BOSS],
 ['2027-01-01','','CW','Curtiss-Wright','New CEO takes over',1,...BOSS],
-['2027-01-01','','@shock','Furniture and cabinet makers','US import tariff goes up',0,'The rise is postponed again, so costs stay lower.','The tariff goes up, so imported goods cost more.'],
+['2027-01-01','','@shock','Furniture and cabinet makers','US import tariff goes up',1,'The rise is postponed again, so costs stay lower.','The tariff goes up, so imported goods cost more.'],
 ['2027-01-02','','TSLA','Tesla','Fourth-quarter car deliveries',0,'More than about 477,000 cars. It would show demand is strong.','Fewer than about 477,000 cars. It would show demand is weak.'],
-['2027-01-04','','OLN','Olin and Huntsman','Merger expected to close',0,...DEAL],
+['2027-01-04','','OLN','Olin and Huntsman','Merger expected to close',1,...DEAL],
 ['2027-01-05','13:00','AMD','AMD','CES product event',1,'New AI or PC chips that beat what buyers expected.','Nothing new, or a launch that is delayed.'],
 ['2027-01-05','18:00','INTC','Intel','CES product event',1,'Strong new chips or a new large customer.','Weak products or delays in its new chips.'],
 ['2027-01-05','','NVDA','Nvidia','CES event',0,'New AI products or strong orders.','No new products, or fresh worries about export limits.'],
@@ -301,7 +301,7 @@ const A=[
 ['2027-02-28','','VRTX','Vertex','FDA decision on povetacicept',2,...DRUG],
 ['2027-02-28','','BMRN','BioMarin','FDA decision on Voxzogo',2,...DRUG],
 ['2027-03-10','','NTLA','Intellia','FDA decision on lonvo-z',2,...DRUG],
-['2027-03-29','','AMZN','Amazon','US antitrust trial starts',0,'The court leans toward Amazon, or the case is settled.','The court leans toward the government, which wants big changes.'],
+['2027-03-29','','AMZN','Amazon','US antitrust trial starts',1,'The court leans toward Amazon, or the case is settled.','The court leans toward the government, which wants big changes.'],
 ['2027-05-12','','BLTE','Belite Bio','FDA decision on tinlarebant',2,...DRUG]];
 const SEC={
 bank:['More lending, higher interest income or busy trading and deal-making.','More unpaid loans, lower interest income or fewer deals.'],
@@ -418,10 +418,11 @@ function parse(txt){return txt.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').s
  return{d:`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`,t:f('Symbol'),n:(q[0]||'').replace(/^[^\p{L}\p{N}]+/u,'').trim(),i:f('Industry'),h:/after/i.test(r)?'a':/pre/i.test(r)?'b':'',sp:1}}).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.d)&&/^[A-Z.\-]{1,6}$/.test(v.t)&&v.n)}
 let feed=[],stamp=0,tried=0,all=[];
 try{const c=JSON.parse(localStorage.getItem('feed1')||'null');if(c&&Array.isArray(c.f)){feed=c.f;stamp=+c.s||0}}catch{}
-// A date the company has confirmed beats the feed for that quarter; the feed beats an estimate
+// Only days the company has announced are shown. The feed gives a report time only for announced dates (matched all 24 checked on 27 Dec 2026);
+// entries without a time are guesses and stay hidden until a time appears
 function build(){const near=(a,b)=>Math.abs(Date.parse(a.d)-Date.parse(b.d))<45*864e5,m=new Map(feed.map(v=>[v.t,v])),out=[];
- for(const s of saved){const v=m.get(s.t);if(v&&near(s,v)&&!s.own)continue;out.push({...s,sp:!!v,h:s.h||(v&&v.d===s.d?v.h:undefined)});if(v&&near(s,v))m.delete(s.t)}
- for(const v of m.values()){const s=saved.find(x=>x.t===v.t);out.push({...v,n:s?s.n:v.n,h:(s&&T[v.t])||v.h})}
+ for(const s of saved){const v=m.get(s.t);if(v&&near(s,v)&&(v.h||!s.own))continue;out.push({...s,sp:!!v,h:s.h||(v&&v.d===s.d?v.h:undefined)});if(v&&near(s,v))m.delete(s.t)}
+ for(const v of m.values()){const s=saved.find(x=>x.t===v.t);out.push({...v,ok:!!v.h,n:s?s.n:v.n,h:(s&&T[v.t])||v.h})}
  all=[...base,...out.map(v=>{const w=SEC[SX[v.t]||(IND.find(x=>x[1].test(v.i||''))||['gen'])[0]];return{...when(v.d,v.h),t:v.t,n:v.n,news:'Quarterly results',ok:v.ok,o:BIG.has(v.t)?1:v.sp?2.5:3,g:w[0],b:w[1]}})]}
 build();
 async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
@@ -430,10 +431,10 @@ async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
   try{localStorage.setItem('feed1',JSON.stringify({f:feed,s:stamp}))}catch{}build();draw()}catch{tried=Date.now()-33e5}}
 const PAL=['#1e5fd0','#b3261e','#0d7a5f','#6a3fc4','#8a4b08','#a3286b','#0b6f8a','#4a5568'];
 const icon=v=>{if(v.ix)return `<span class="lg" style="background:${K[v.ix].c}" aria-hidden="true"><svg viewBox="0 0 24 24">${K[v.ix].s}</svg></span>`;let h=0;for(const c of v.t)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="lg" style="background:${PAL[h%8]};font-size:${v.t.length>4?12:v.t.length>3?14:v.t.length>2?16:20}px" aria-hidden="true">${esc(v.t)}</span>`};
-const item=v=>`<div class="it"><div class="hd">${icon(v)}<div><h3>${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p><p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}${v.ok?'':(lang==='hi'?', ':'. ')+tr('Estimated date')}</p></div></div><div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
+const item=v=>`<div class="it"><div class="hd">${icon(v)}<div><h3>${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p><p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}</p></div></div><div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
 const open=new Set(),MAX=8;let last='';
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),end=day(DAYS),G=new Map([[d0,[]],[d1,[]]]);
- for(const v of all.filter(v=>v.end>now&&v.k<=end).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
+ for(const v of all.filter(v=>v.ok&&v.end>now&&v.k<=end).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
  const nice=(k,o)=>ist(o,new Date(k+'T12:00:00+05:30'));
  $('sub').textContent=lang==='hi'?`${nice(d0,{day:'numeric',month:'short'})} से ${nice(end,{day:'numeric',month:'short'})} तक, भारतीय समय`:`${nice(d0,{day:'numeric',month:'short'})} to ${nice(end,{day:'numeric',month:'short'})}, Indian time`;
  const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'}),s=open.has(k)||a.length<=MAX+1?a:a.slice(0,MAX);
