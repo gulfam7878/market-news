@@ -17,6 +17,7 @@ h2{font-size:22px;font-weight:800;margin:30px 0 10px;display:flex;justify-conten
 .hd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
 h3{font-size:18px;line-height:1.25;font-weight:700}.nw{font-weight:600;margin-top:2px}.tm{font-size:14px;color:var(--dim)}
 .ef{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;margin-top:10px;font-size:15px}.ef b{font-size:13px;line-height:1.7}.up{color:var(--up)}.dn{color:var(--dn)}
+.wt{margin-top:10px;font-size:15px}.ix{margin:10px 0 0;font-size:15px}.ix div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #ffffff1f}.ix div:last-child{border-bottom:1px solid #ffffff1f}.ix dt{font-weight:700}.ix dd{margin:0}
 .lg{position:relative;overflow:hidden;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:800;text-shadow:0 1px 2px #0009;box-shadow:inset 0 0 0 1px #ffffff42,inset 0 1.5px 1px #ffffffb8,inset 0 -10px 16px #00000061,0 6px 14px #000}
 .lg::before{content:"";position:absolute;inset:2px 3px 52%;border-radius:12px 12px 50% 50%/12px 12px 10px 10px;background:linear-gradient(#ffffff85,#ffffff0d)}
 .lg::after{content:"";position:absolute;inset:auto 10% -32%;height:64%;background:radial-gradient(closest-side,#ffffff70,transparent)}
@@ -286,12 +287,12 @@ const A=[
 ['2027-01-05','18:00','INTC','Intel','CES product event',1,'Strong new chips or a new large customer.','Weak products or delays in its new chips.'],
 ['2027-01-05','','NVDA','Nvidia','CES event',0,'New AI products or strong orders.','No new products, or fresh worries about export limits.'],
 ['2027-01-06','09:00','BWIN','Baldwin Insurance','Shareholder vote on merger',1,...VOTE],
-['2027-01-10','','@shock','S&P 500, Nasdaq, Dow','US-China trade truce ends unless extended',2,'The truce is extended. Trade and supplies carry on as now.','The truce ends. Higher tariffs and export limits can return.'],
+['2027-01-10','','@shock','','US-China trade truce ends unless extended',2,'The truce is extended. Trade and supplies carry on as now.','The truce ends. Higher tariffs and export limits can return.'],
 ['2027-01-11','','D','Dominion and NextEra','Virginia decides on their merger',2,'Virginia approves it, which clears a big hurdle.','Virginia rejects it or sets strict conditions.'],
 ['2027-01-12','08:30','BRZE','Braze','Vote on sale to Salesforce',1,...VOTE],
 ['2027-01-21','','DYN','Dyne Therapeutics','FDA decision on z-rostudirsen',2,...DRUG],
 ['2027-01-25','','SGRY','Surgery Partners','Shareholder vote on merger',1,...VOTE],
-['2027-01-25','10:00','@shock','S&P 500, Nasdaq, Dow','Hearing on new US tariffs for 14 economies',1,'Signs that the tariffs will be lower or later than planned.','Signs that tariffs of 15% to 35% will go ahead.'],
+['2027-01-25','10:00','@shock','','Hearing on new US tariffs for 14 economies',1,'Signs that the tariffs will be lower or later than planned.','Signs that tariffs of 15% to 35% will go ahead.'],
 ['2027-01-28','','INSM','Insmed','FDA decision on Arikayce',2,...DRUG],
 ['2027-01-29','','PRAX','Praxis Precision Medicines','FDA decision on ulixacaltamide',2,...DRUG],
 ['2027-02-01','','AGIO','Agios','FDA decision on mitapivat',2,...DRUG],
@@ -358,7 +359,49 @@ const HI={
 'Virginia approves it, which clears a big hurdle.':'वर्जीनिया मंज़ूरी दे, जिससे बड़ी रुकावट हटेगी।','Virginia rejects it or sets strict conditions.':'वर्जीनिया मना करे या सख्त शर्तें लगाए।',
 'Signs that the tariffs will be lower or later than planned.':'इशारा मिले कि टैरिफ कम होंगे या देर से लगेंगे।','Signs that tariffs of 15% to 35% will go ahead.':'इशारा मिले कि 15% से 35% टैरिफ लगेंगे।',
 'The court leans toward Amazon, or the case is settled.':'अदालत Amazon की तरफ़ झुके, या समझौता हो जाए।','The court leans toward the government, which wants big changes.':'अदालत सरकार की तरफ़ झुके, जो बड़े बदलाव चाहती है।',
-'Breaking news':'ताज़ा खबरें','Sudden news about stocks, such as lawsuits, big orders or a CEO leaving. It updates by itself.':'शेयरों की अचानक आई खबरें, जैसे मुकदमा, बड़ा ऑर्डर या CEO का जाना। यह अपने आप अपडेट होती हैं और अंग्रेज़ी में हैं।',
+'Breaking news':'ताज़ा खबरें',
+"The whole market feels it, because rates affect every company.":"पूरे बाज़ार पर असर, क्योंकि ब्याज दर हर कंपनी को छूती है।",
+"Often moves the most, because tech stocks react quickly to interest rates.":"अक्सर सबसे ज़्यादा हिलता है, क्योंकि टेक शेयर ब्याज दर पर जल्दी असर दिखाते हैं।",
+"Often moves less, because it has fewer tech stocks.":"अक्सर कम हिलता है, क्योंकि इसमें टेक शेयर कम हैं।",
+"Shows how healthy the whole economy is.":"पूरी अर्थव्यवस्था की सेहत दिखाता है।",
+"Moves mainly through what it means for interest rates.":"असर ज़्यादातर इस बात से कि ब्याज दर पर क्या फ़र्क पड़ेगा।",
+"Banks and consumer companies feel a slowdown.":"मंदी आए तो बैंक और रोज़मर्रा का सामान बेचने वाली कंपनियों पर असर।",
+"Sales of most companies follow the economy.":"ज़्यादातर कंपनियों की बिक्री अर्थव्यवस्था के साथ चलती है।",
+"Often a smaller move, unless it changes the outlook for rates.":"अक्सर कम असर, जब तक ब्याज दर का अंदाज़ा न बदले।",
+"Its industrial companies, banks and shops feel it directly.":"इसकी औद्योगिक कंपनियों, बैंकों और दुकानों पर सीधा असर।",
+"Usually only a small move.":"आमतौर पर बस छोटा असर।",
+"Usually small. Chip makers trade a lot with other countries.":"आमतौर पर छोटा। चिप कंपनियों का विदेश से बहुत कारोबार है।",
+"Usually small. It has big exporters such as Boeing and Caterpillar.":"आमतौर पर छोटा। इसमें Boeing और Caterpillar जैसी विदेश में बेचने वाली कंपनियाँ हैं।",
+"Loans get cheaper or costlier for every company.":"हर कंपनी के लिए कर्ज़ सस्ता या महंगा होता है।",
+"Its banks feel it through the loans they give.":"इसके बैंकों पर असर, उनके दिए कर्ज़ के ज़रिए।",
+"Shows growth and inflation together.":"विकास और महंगाई दोनों एक साथ दिखाता है।",
+"Often looks more at the inflation part.":"अक्सर महंगाई वाले हिस्से पर ज़्यादा ध्यान।",
+"Often looks more at the growth part.":"अक्सर विकास वाले हिस्से पर ज़्यादा ध्यान।",
+"Companies that import or export can be hit.":"बाहर से खरीदने या बाहर बेचने वाली कंपनियों पर असर।",
+"Chip and phone makers depend on Asia.":"चिप और फ़ोन बनाने वाली कंपनियाँ एशिया पर निर्भर हैं।",
+"Exporters such as Boeing and Caterpillar can be hit.":"Boeing और Caterpillar जैसी विदेश में बेचने वाली कंपनियों पर असर।",
+"How much more goods the US bought from abroad than it sold.":"अमेरिका ने बेचने से कितना ज़्यादा सामान बाहर से खरीदा।",
+"How much more the US bought from abroad than it sold, including services.":"सामान और सेवाएँ मिलाकर, अमेरिका ने बेचने से कितना ज़्यादा बाहर से खरीदा।",
+"Whether business around Chicago is growing. Above 50 means growth.":"शिकागो इलाके का कारोबार बढ़ रहा है या नहीं। 50 से ऊपर मतलब बढ़ रहा है।",
+"What Fed officials said about interest rates at their last meeting.":"पिछली बैठक में फेड के लोगों ने ब्याज दर पर क्या कहा।",
+"How many people newly asked for unemployment pay in a week.":"एक हफ़्ते में कितने नए लोगों ने बेरोज़गारी भत्ता माँगा।",
+"Whether US factories are growing. Above 50 means growth.":"अमेरिका के कारखानों का काम बढ़ रहा है या नहीं। 50 से ऊपर मतलब बढ़ रहा है।",
+"Whether service businesses such as shops and banks are growing. Above 50 means growth.":"दुकान और बैंक जैसे सेवा कारोबार बढ़ रहे हैं या नहीं। 50 से ऊपर मतलब बढ़ रहे हैं।",
+"How many jobs US companies are trying to fill.":"अमेरिकी कंपनियों में कितनी नौकरियाँ खाली हैं।",
+"How many jobs private companies added. It comes before the official report.":"निजी कंपनियों ने कितनी नौकरियाँ जोड़ीं। यह सरकारी रिपोर्ट से पहले आता है।",
+"How many new jobs the US added in the month. One of the biggest reports.":"महीने में अमेरिका में कितनी नई नौकरियाँ बनीं। सबसे बड़ी रिपोर्टों में से एक।",
+"What share of people who want work have no job.":"काम चाहने वालों में से कितने प्रतिशत के पास नौकरी नहीं है।",
+"How many new jobs were added, and how many people have no job.":"कितनी नई नौकरियाँ बनीं और कितने लोग बेरोज़गार हैं।",
+"How confident people feel about money and spending.":"लोग पैसे और खर्च को लेकर कितने भरोसे में हैं।",
+"How fast prices are rising for ordinary people. One of the biggest reports.":"आम लोगों के लिए चीज़ें कितनी तेज़ी से महंगी हो रही हैं। सबसे बड़ी रिपोर्टों में से एक।",
+"How fast prices are rising for companies. It can reach shoppers later.":"कंपनियों के लिए माल कितना महंगा हो रहा है। इसका असर बाद में ग्राहकों तक आ सकता है।",
+"How much people spent in shops, online and at restaurants.":"लोगों ने दुकानों, ऑनलाइन और रेस्टोरेंट में कितना खर्च किया।",
+"Whether the Fed raises, cuts or keeps interest rates. One of the biggest events.":"फेड ब्याज दर बढ़ाएगा, घटाएगा या वही रखेगा। सबसे बड़ी खबरों में से एक।",
+"How fast the economy grew, and the price measure the Fed watches most.":"अर्थव्यवस्था कितनी बढ़ी, और महंगाई का वह आँकड़ा जिसे फेड सबसे ज़्यादा देखता है।",
+"A corrected growth figure, and the price measure the Fed watches most.":"विकास का सुधारा हुआ आँकड़ा, और महंगाई का वह आँकड़ा जिसे फेड सबसे ज़्यादा देखता है।",
+"How fast workers' pay and benefits are rising.":"कर्मचारियों का वेतन और सुविधाएँ कितनी तेज़ी से बढ़ रही हैं।",
+"The US and China agreed to hold back some tariffs and export limits until this day.":"अमेरिका और चीन ने इस दिन तक कुछ टैरिफ और निर्यात पर रोक टालने का समझौता किया था।",
+"The US government hears opinions before it decides on new import taxes.":"नए आयात टैक्स तय करने से पहले अमेरिकी सरकार सबकी राय सुनेगी।",'Sudden news about stocks, such as lawsuits, big orders or a CEO leaving. It updates by itself.':'शेयरों की अचानक आई खबरें, जैसे मुकदमा, बड़ा ऑर्डर या CEO का जाना। यह अपने आप अपडेट होती हैं और अंग्रेज़ी में हैं।',
 'News by TradingView':'खबरें TradingView की हैं','This could not load. Check the internet, then tap the tab again.':'यह नहीं खुला। इंटरनेट देखें, फिर ऊपर वाला बटन दोबारा दबाएँ।',
 'More than about 477,000 cars. It would show demand is strong.':'करीब 4,77,000 से ज़्यादा कारें। इससे दिखेगा कि माँग मज़बूत है।','Fewer than about 477,000 cars. It would show demand is weak.':'करीब 4,77,000 से कम कारें। इससे दिखेगा कि माँग कमज़ोर है।',
 'New AI or PC chips that beat what buyers expected.':'AI या PC के नए चिप उम्मीद से बेहतर निकलें।','Nothing new, or a launch that is delayed.':'कुछ नया न हो, या लॉन्च टल जाए।',
@@ -407,9 +450,42 @@ const ist=(o,d)=>new Intl.DateTimeFormat(lang+'-IN',{timeZone:'Asia/Kolkata',...
 const clock=d=>ist({hour:'numeric',minute:'2-digit',hour12:true},d);
 const when=(d,t)=>{if(!t)return{k:d,w:()=>tr('Time not announced'),end:+at(d,'20:00')};const x=at(d,t==='a'?'16:00':t==='b'?'09:30':t);return{k:key(x),w:()=>{const c=clock(x);return lang==='hi'?c+(t==='a'?' के बाद':t==='b'?' से पहले':''):(t==='a'?'After ':t==='b'?'Before ':'')+c},end:+x+(t==='a'?6:1)*36e5,s:+x}};
 const line=l=>l.trim().split('|');
+// Market-wide news: what it is, and what it means for each index on its own
+const WHAT={
+"Goods trade balance":"How much more goods the US bought from abroad than it sold.",
+"Trade balance":"How much more the US bought from abroad than it sold, including services.",
+"Chicago PMI":"Whether business around Chicago is growing. Above 50 means growth.",
+"Fed meeting minutes":"What Fed officials said about interest rates at their last meeting.",
+"Weekly jobless claims":"How many people newly asked for unemployment pay in a week.",
+"ISM manufacturing PMI":"Whether US factories are growing. Above 50 means growth.",
+"ISM services PMI":"Whether service businesses such as shops and banks are growing. Above 50 means growth.",
+"JOLTS job openings":"How many jobs US companies are trying to fill.",
+"ADP employment":"How many jobs private companies added. It comes before the official report.",
+"Non-farm payrolls":"How many new jobs the US added in the month. One of the biggest reports.",
+"Unemployment rate":"What share of people who want work have no job.",
+"Non-farm payrolls and unemployment":"How many new jobs were added, and how many people have no job.",
+"Michigan consumer sentiment":"How confident people feel about money and spending.",
+"CPI inflation":"How fast prices are rising for ordinary people. One of the biggest reports.",
+"PPI wholesale inflation":"How fast prices are rising for companies. It can reach shoppers later.",
+"Retail sales":"How much people spent in shops, online and at restaurants.",
+"Fed interest rate decision":"Whether the Fed raises, cuts or keeps interest rates. One of the biggest events.",
+"GDP (Q4) and PCE inflation":"How fast the economy grew, and the price measure the Fed watches most.",
+"GDP (second estimate) and PCE inflation":"A corrected growth figure, and the price measure the Fed watches most.",
+"Employment cost index":"How fast workers' pay and benefits are rising.",
+"US-China trade truce ends unless extended":"The US and China agreed to hold back some tariffs and export limits until this day.",
+"Hearing on new US tariffs for 14 economies":"The US government hears opinions before it decides on new import taxes."};
+const IDX={
+infl:["The whole market feels it, because rates affect every company.", "Often moves the most, because tech stocks react quickly to interest rates.", "Often moves less, because it has fewer tech stocks."],
+jobs:["Shows how healthy the whole economy is.", "Moves mainly through what it means for interest rates.", "Banks and consumer companies feel a slowdown."],
+grow:["Sales of most companies follow the economy.", "Often a smaller move, unless it changes the outlook for rates.", "Its industrial companies, banks and shops feel it directly."],
+trade:["Usually only a small move.", "Usually small. Chip makers trade a lot with other countries.", "Usually small. It has big exporters such as Boeing and Caterpillar."],
+fed:["Loans get cheaper or costlier for every company.", "Often moves the most, because tech stocks react quickly to interest rates.", "Its banks feel it through the loans they give."],
+gdp:["Shows growth and inflation together.", "Often looks more at the inflation part.", "Often looks more at the growth part."],
+shock:["Companies that import or export can be hit.", "Chip and phone makers depend on Asia.", "Exporters such as Boeing and Caterpillar can be hit."]};IDX.weak=IDX.jobs;
+const bare=s=>s.replace(/ \((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)$/,'');
 const base=[
-...E.map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,n:'S&P 500, Nasdaq, Dow',news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
-...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
+...E.map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,mk:1,news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
+...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
 // Company results: saved list, refreshed from the free OhEarningsCal feed (S&P 500 and Nasdaq-100, about 30 days ahead)
 const FEED=['sp500','nasdaq100'].map(n=>`https://earnings.beavern.com/ics/${n}.ics`);
 const IND=[['chip',/semiconductor/i],['soft',/software|internet|computer (services|programming)|advertising|data processing/i],['bank',/bank|savings/i],['health',/pharma|biotech|medical|health|hospital|surgical|drug/i],['oil',/oil|gas production|petrol|coal/i],['air',/air freight|airline|passenger/i],['util',/electric util|power gen|natural gas dist|water supply/i],['def',/aerospace|military|defen/i],['tel',/telecom|cable|broadcast/i],['home',/real estate|homebuild|building operators/i],['auto',/auto manu|motor vehicle/i],['shop',/retail|store|restaurant|food|beverage|apparel|hotel|consumer|package goods|distillers/i],['fin',/insur|invest|finance|asset manage/i],['ind',/industrial|machinery|metal|steel|chemical|construction|railroad|truck|electrical|container/i]];
@@ -431,7 +507,7 @@ async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
   try{localStorage.setItem('feed1',JSON.stringify({f:feed,s:stamp}))}catch{}build();draw()}catch{tried=Date.now()-33e5}}
 const PAL=['#1e5fd0','#b3261e','#0d7a5f','#6a3fc4','#8a4b08','#a3286b','#0b6f8a','#4a5568'];
 const icon=v=>{if(v.ix)return `<span class="lg" style="background:${K[v.ix].c}" aria-hidden="true"><svg viewBox="0 0 24 24">${K[v.ix].s}</svg></span>`;let h=0;for(const c of v.t)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="lg" style="background:${PAL[h%8]};font-size:${v.t.length>4?12:v.t.length>3?14:v.t.length>2?16:20}px" aria-hidden="true">${esc(v.t)}</span>`};
-const item=v=>`<div class="it"><div class="hd">${icon(v)}<div><h3>${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p><p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}</p></div></div><div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
+const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${esc(newsName(v.news))}</h3>`:`<h3>${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p>`}<p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}</p></div></div>${v.mk?`<p class="wt">${esc(tr(WHAT[bare(v.news)]||''))}</p><dl class="ix">${['S&P 500','Nasdaq','Dow'].map((n,i)=>`<div><dt>${esc(n)}</dt><dd>${esc(tr(IDX[v.ix][i]))}</dd></div>`).join('')}</dl>`:''}<div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
 const open=new Set(),MAX=8;let last='';
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),end=day(DAYS),G=new Map([[d0,[]],[d1,[]]]);
  for(const v of all.filter(v=>v.ok&&v.end>now&&v.k<=end).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
