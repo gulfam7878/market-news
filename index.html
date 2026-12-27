@@ -17,7 +17,7 @@ h2{font-size:22px;font-weight:800;margin:30px 0 10px;display:flex;justify-conten
 .hd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
 h3{font-size:18px;line-height:1.25;font-weight:700}.nw{font-weight:600;margin-top:2px}.tm{font-size:14px;color:var(--dim)}
 .ef{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;margin-top:10px;font-size:15px}.ef b{font-size:13px;line-height:1.7}.up{color:var(--up)}.dn{color:var(--dn)}
-.wt{margin-top:10px;font-size:15px}.ix{margin:10px 0 0;font-size:15px}.ix div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #ffffff1f}.ix div:last-child{border-bottom:1px solid #ffffff1f}.ix dt{font-weight:700}.ix dd{margin:0}
+.wt{margin-top:10px;font-size:15px}.ix{margin:10px 0 0;font-size:15px}.ix div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #ffffff1f}.ix div:last-child{border-bottom:1px solid #ffffff1f}.ix dt{font-weight:700}.ix dd{margin:0}
 .mk{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;box-shadow:inset 0 1px 1px #ffffff8c}.m1{background:#25c768}.m2{background:#ff9a1f}.m3{background:#ff3b3b;border-radius:3px;width:15px;height:15px;vertical-align:-1px}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:15px}.key p{flex:1 0 100%}.key b{font-weight:600}
 .lg{position:relative;overflow:hidden;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:800;text-shadow:0 1px 2px #0009;box-shadow:inset 0 0 0 1px #ffffff42,inset 0 1.5px 1px #ffffffb8,inset 0 -10px 16px #00000061,0 6px 14px #000}
@@ -487,13 +487,15 @@ gdp:["Shows growth and inflation together.", "Often looks more at the inflation 
 shock:["Companies that import or export can be hit.", "Chip and phone makers depend on Asia.", "Exporters such as Boeing and Caterpillar can be hit."]};IDX.weak=IDX.jobs;
 const bare=s=>s.replace(/ \((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)$/,'');
 // Usual size of the move: 1 small, 2 medium, 3 big. A judgement from past patterns, not a calculation.
-// Index news is rated for the market, all other news for that company's own stock
-const SIZE={'Goods trade balance':1,'Trade balance':1,'Chicago PMI':1,'Weekly jobless claims':1,'Non-farm payrolls':3,'Unemployment rate':3,'Non-farm payrolls and unemployment':3,'CPI inflation':3,'Fed interest rate decision':3,'US-China trade truce ends unless extended':3,
-'Merger expected to close':1,'New CEO takes over':1,'Shareholder vote on merger':1,'Vote on sale to Salesforce':1};
+// Index news is rated for each index on its own [S&P 500, Nasdaq, Dow], company news for that company's stock
+const ISIZE={'Goods trade balance':[1,1,1],'Trade balance':[1,1,1],'Chicago PMI':[1,1,1],'Weekly jobless claims':[1,1,1],'Fed meeting minutes':[2,2,1],'ISM manufacturing PMI':[2,1,2],'ISM services PMI':[2,1,2],'Retail sales':[2,1,2],'Michigan consumer sentiment':[2,1,2],
+'JOLTS job openings':[2,1,2],'ADP employment':[2,1,2],'Non-farm payrolls':[3,2,3],'Unemployment rate':[3,2,3],'Non-farm payrolls and unemployment':[3,2,3],'CPI inflation':[3,3,2],'PPI wholesale inflation':[2,2,1],'Employment cost index':[2,2,1],'Fed interest rate decision':[3,3,3],
+'GDP (Q4) and PCE inflation':[2,2,2],'GDP (second estimate) and PCE inflation':[2,2,2],'US-China trade truce ends unless extended':[3,3,3],'Hearing on new US tariffs for 14 economies':[2,2,2]};
+const SIZE={'Merger expected to close':1,'New CEO takes over':1,'Shareholder vote on merger':1,'Vote on sale to Salesforce':1};
 const BIGMOVE=new Set('chip soft auto air crypto'.split(' ')),TSIZE={ADP:2,UNH:3,CMG:3,PYPL:3,FDX:3,GEV:3,VRT:3,GLW:3,GILD:2,VRTX:2,BMRN:2,INSM:2};
 const size=v=>SIZE[bare(v.news)]||TSIZE[v.t]||(/^FDA/.test(v.news)||(v.news==='Quarterly results'&&BIGMOVE.has(v.sec))?3:2);
 const SZ=['','Small move','Medium move','Big move'];
-const mark=n=>`<i class="mk m${n}" aria-hidden="true"></i>`;
+const mark=n=>`<i class="mk m${n}" role="img" aria-label="${tr(SZ[n])}"></i>`;
 const base=[
 ...E.map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,mk:1,news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
 ...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
@@ -518,7 +520,7 @@ async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
   try{localStorage.setItem('feed1',JSON.stringify({f:feed,s:stamp}))}catch{}build();draw()}catch{tried=Date.now()-33e5}}
 const PAL=['#1e5fd0','#b3261e','#0d7a5f','#6a3fc4','#8a4b08','#a3286b','#0b6f8a','#4a5568'];
 const icon=v=>{if(v.ix)return `<span class="lg" style="background:${K[v.ix].c}" aria-hidden="true"><svg viewBox="0 0 24 24">${K[v.ix].s}</svg></span>`;let h=0;for(const c of v.t)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="lg" style="background:${PAL[h%8]};font-size:${v.t.length>4?12:v.t.length>3?14:v.t.length>2?16:20}px" aria-hidden="true">${esc(v.t)}</span>`};
-const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${mark(size(v))}${esc(newsName(v.news))}</h3>`:`<h3>${mark(size(v))}${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p>`}<p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()} · ${tr(SZ[size(v)])}</p></div></div>${v.mk?`<p class="wt">${esc(tr(WHAT[bare(v.news)]||''))}</p><dl class="ix">${['S&P 500','Nasdaq','Dow'].map((n,i)=>`<div><dt>${esc(n)}</dt><dd>${esc(tr(IDX[v.ix][i]))}</dd></div>`).join('')}</dl>`:''}<div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
+const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${esc(newsName(v.news))}</h3>`:`<h3>${mark(size(v))}${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p>`}<p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}${v.mk?'':' · '+tr(SZ[size(v)])}</p></div></div>${v.mk?`<p class="wt">${esc(tr(WHAT[bare(v.news)]||''))}</p><dl class="ix">${['S&P 500','Nasdaq','Dow'].map((n,i)=>`<div><dt>${mark(ISIZE[bare(v.news)][i])}${esc(n)}</dt><dd>${esc(tr(IDX[v.ix][i]))}</dd></div>`).join('')}</dl>`:''}<div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
 const open=new Set(),MAX=8;let last='';
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),end=day(DAYS),G=new Map([[d0,[]],[d1,[]]]);
  for(const v of all.filter(v=>v.ok&&v.end>now&&v.k<=end).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
