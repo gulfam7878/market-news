@@ -17,7 +17,7 @@ h2{font-size:22px;font-weight:800;margin:30px 0 10px;display:flex;justify-conten
 .hd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
 h3{font-size:18px;line-height:1.25;font-weight:700}.nw{font-weight:600;margin-top:2px}.tm{font-size:14px;color:var(--dim)}
 .ef{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;margin-top:10px;font-size:15px}.ef b{font-size:13px;line-height:1.7}.up{color:var(--up)}.dn{color:var(--dn)}
-.wt{margin-top:10px;font-size:15px}.ix{margin:10px 0 0;font-size:15px}.ix div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #ffffff1f}.ix div:last-child{border-bottom:1px solid #ffffff1f}.ix dt{font-weight:700}.ix dd{margin:0}
+.wt{margin-top:10px;font-size:15px}.ix{margin:10px 0 0;font-size:15px}.ix div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #ffffff1f}.ix div:last-child{border-bottom:1px solid #ffffff1f}.ix dt{font-weight:700}.st div{grid-template-columns:128px minmax(0,1fr)}.st dt{overflow-wrap:anywhere}.ix dd{margin:0}
 .mk{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;box-shadow:inset 0 1px 1px #ffffff8c}.m1{background:#25c768}.m2{background:#ff9a1f}.m3{background:#ff3b3b;border-radius:3px;width:15px;height:15px;vertical-align:-1px}
 .key button{width:auto;min-height:44px;margin:0;padding:0 14px;border-radius:14px}.key [aria-pressed=true]{background:linear-gradient(#fff,#d3d9e3);color:#000}.key{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:15px}.key p{flex:1 0 100%}.key b{font-weight:600}
 .lg{position:relative;overflow:hidden;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:800;text-shadow:0 1px 2px #0009;box-shadow:inset 0 0 0 1px #ffffff42,inset 0 1.5px 1px #ffffffb8,inset 0 -10px 16px #00000061,0 6px 14px #000}
@@ -282,7 +282,7 @@ const A=[
 ['2027-01-01','','SYK','Stryker','New CEO takes over',1,...BOSS],
 ['2027-01-01','','GD','General Dynamics','New CEO takes over',1,...BOSS],
 ['2027-01-01','','CW','Curtiss-Wright','New CEO takes over',1,...BOSS],
-['2027-01-01','','@shock','Furniture and cabinet makers','US import tariff goes up',1,'The rise is postponed again, so costs stay lower.','The tariff goes up, so imported goods cost more.'],
+['2027-01-01','','@shock','','Furniture and cabinet import tariff goes up',1,'The rise is postponed again, so costs stay lower.','The tariff goes up, so imported goods cost more.'],
 ['2027-01-02','','TSLA','Tesla','Fourth-quarter car deliveries',0,'More than about 477,000 cars. It would show demand is strong.','Fewer than about 477,000 cars. It would show demand is weak.'],
 ['2027-01-04','','OLN','Olin and Huntsman','Merger expected to close',1,...DEAL],
 ['2027-01-05','13:00','AMD','AMD','CES product event',1,'New AI or PC chips that beat what buyers expected.','Nothing new, or a launch that is delayed.'],
@@ -349,7 +349,13 @@ const HI={
 'GDP (second estimate) and PCE inflation':'GDP (दूसरा अनुमान) और PCE महंगाई','Employment cost index':'वेतन लागत सूचकांक',
 'Fourth-quarter car deliveries':'चौथी तिमाही में कारों की डिलीवरी','CES product event':'CES में नए प्रोडक्ट का इवेंट','CES event':'CES इवेंट',
 'By this date, can come earlier':'इस तारीख तक, खबर पहले भी आ सकती है',
-'Merger expected to close':'विलय पूरा होने की उम्मीद','New CEO takes over':'नए CEO काम संभालेंगे','US import tariff goes up':'अमेरिका का आयात टैरिफ बढ़ेगा','Furniture and cabinet makers':'फर्नीचर और कैबिनेट कंपनियाँ',
+'Merger expected to close':'विलय पूरा होने की उम्मीद','New CEO takes over':'नए CEO काम संभालेंगे','Furniture and cabinet import tariff goes up':'फर्नीचर और कैबिनेट पर अमेरिका का आयात टैरिफ बढ़ेगा','Market closed this day':'इस दिन बाज़ार बंद है','Stocks it can move':'इन शेयरों पर असर','Indexes':'इंडेक्स',
+'The US import tax rises from 25% to 30% on sofas and other padded wood furniture, and from 25% to 50% on kitchen and bathroom cabinets. Some countries with a trade deal pay less.':'अमेरिका में बाहर से आने वाले सोफ़े और गद्देदार लकड़ी के फर्नीचर पर टैक्स 25% से 30% होगा, और रसोई व बाथरूम के कैबिनेट पर 25% से 50%। समझौते वाले कुछ देशों पर कम टैक्स है।',
+'Usually only a small move. Furniture companies are a tiny part of it.':'आमतौर पर बस छोटा असर। फर्नीचर कंपनियाँ इसका बहुत छोटा हिस्सा हैं।','Almost no move. It is mostly tech companies.':'लगभग कोई असर नहीं। इसमें ज़्यादातर टेक कंपनियाँ हैं।','Usually only a small move. Home Depot is in it and sells cabinets.':'आमतौर पर बस छोटा असर। इसमें Home Depot है, जो कैबिनेट बेचती है।',
+'Sells costly furniture, much of it imported. It rose about 9% when this tariff was postponed a year ago.':'महंगा फर्नीचर बेचती है, जिसका बड़ा हिस्सा बाहर से आता है। एक साल पहले यही टैरिफ टला था, तो शेयर करीब 9% चढ़ा था।',
+'Sells furniture online. It rose about 6% when this tariff was postponed.':'ऑनलाइन फर्नीचर बेचती है। यही टैरिफ टला था, तो शेयर करीब 6% चढ़ा था।','Sells furniture and kitchen goods. It rose about 5% when this tariff was postponed.':'फर्नीचर और रसोई का सामान बेचती है। यही टैरिफ टला था, तो शेयर करीब 5% चढ़ा था।',
+'Makes kitchen cabinets. Its own imports cost more, but foreign rivals pay the tariff too.':'रसोई के कैबिनेट बनाती है। इसका बाहर से आया माल महंगा होगा, पर विदेशी कंपनियों को भी यह टैरिफ देना होगा।',
+'Its AI chip sales to China depend on these limits.':'चीन में इसके AI चिप की बिक्री इन्हीं पाबंदियों पर टिकी है।','Many of its phones are made in China.':'इसके बहुत से फ़ोन चीन में बनते हैं।','China is a large buyer of its planes.':'चीन इसके विमानों का बड़ा खरीदार है।',
 'Shareholder vote on merger':'विलय पर शेयरधारकों का वोट','Vote on sale to Salesforce':'Salesforce को बिकने पर शेयरधारकों का वोट','US-China trade truce ends unless extended':'अमेरिका-चीन व्यापार समझौता खत्म, अगर बढ़ाया न गया',
 'Virginia decides on their merger':'विलय पर वर्जीनिया का फैसला','Hearing on new US tariffs for 14 economies':'भारत समेत 14 अर्थव्यवस्थाओं पर नए टैरिफ की सुनवाई','US antitrust trial starts':'एकाधिकार के मुकदमे की सुनवाई शुरू',
 'The deal closes on time and brings the savings that were promised.':'सौदा समय पर पूरा हो और वादे के मुताबिक बचत हो।','The deal is delayed, or costs more than planned.':'सौदा टल जाए, या खर्च ज़्यादा हो।',
@@ -485,7 +491,8 @@ const WHAT={
 "GDP (second estimate) and PCE inflation":"A corrected growth figure, and the price measure the Fed watches most.",
 "Employment cost index":"How fast workers' pay and benefits are rising.",
 "US-China trade truce ends unless extended":"The US and China agreed to hold back some tariffs and export limits until this day.",
-"Hearing on new US tariffs for 14 economies":"The US government hears opinions before it decides on new import taxes."};
+"Hearing on new US tariffs for 14 economies":"The US government hears opinions before it decides on new import taxes.",
+"Furniture and cabinet import tariff goes up":"The US import tax rises from 25% to 30% on sofas and other padded wood furniture, and from 25% to 50% on kitchen and bathroom cabinets. Some countries with a trade deal pay less."};
 const IDX={
 infl:["The whole market feels it, because rates affect every company.", "Often moves the most, because tech stocks react quickly to interest rates.", "Often moves less, because it has fewer tech stocks."],
 jobs:["Shows how healthy the whole economy is.", "Moves mainly through what it means for interest rates.", "Banks and consumer companies feel a slowdown."],
@@ -494,12 +501,16 @@ trade:["Usually only a small move.", "Usually small. Chip makers trade a lot wit
 fed:["Loans get cheaper or costlier for every company.", "Often moves the most, because tech stocks react quickly to interest rates.", "Its banks feel it through the loans they give."],
 gdp:["Shows growth and inflation together.", "Often looks more at the inflation part.", "Often looks more at the growth part."],
 shock:["Companies that import or export can be hit.", "Chip and phone makers depend on Asia.", "Exporters such as Boeing and Caterpillar can be hit."]};IDX.weak=IDX.jobs;
+// Index lines for one news item only, and the stocks it touches [ticker, name, mark, why]
+const IDXN={'Furniture and cabinet import tariff goes up':['Usually only a small move. Furniture companies are a tiny part of it.','Almost no move. It is mostly tech companies.','Usually only a small move. Home Depot is in it and sells cabinets.']};
+const TOUCH={'Furniture and cabinet import tariff goes up':[['RH','RH',3,'Sells costly furniture, much of it imported. It rose about 9% when this tariff was postponed a year ago.'],['W','Wayfair',2,'Sells furniture online. It rose about 6% when this tariff was postponed.'],['WSM','Williams-Sonoma',2,'Sells furniture and kitchen goods. It rose about 5% when this tariff was postponed.'],['MBC','MasterBrand',2,'Makes kitchen cabinets. Its own imports cost more, but foreign rivals pay the tariff too.']],
+'US-China trade truce ends unless extended':[['NVDA','Nvidia',3,'Its AI chip sales to China depend on these limits.'],['AAPL','Apple',2,'Many of its phones are made in China.'],['BA','Boeing',2,'China is a large buyer of its planes.']]};
 const bare=s=>s.replace(/ \((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)$/,'');
 // Usual size of the move: 1 small, 2 medium, 3 big. A judgement from past patterns, not a calculation.
 // Index news is rated for each index on its own [S&P 500, Nasdaq, Dow], company news for that company's stock
 const ISIZE={'GDP and PCE inflation':[2,2,2],'PCE inflation':[2,2,2],'GDP growth':[2,2,2],'Goods trade balance':[1,1,1],'Trade balance':[1,1,1],'Chicago PMI':[1,1,1],'Weekly jobless claims':[1,1,1],'Fed meeting minutes':[2,2,1],'ISM manufacturing PMI':[2,1,2],'ISM services PMI':[2,1,2],'Retail sales':[2,1,2],'Michigan consumer sentiment':[2,1,2],
 'JOLTS job openings':[2,1,2],'ADP employment':[2,1,2],'Non-farm payrolls':[3,3,3],'Unemployment rate':[3,3,3],'Non-farm payrolls and unemployment':[3,3,3],'CPI inflation':[3,3,2],'PPI wholesale inflation':[2,2,1],'Employment cost index':[2,2,1],'Fed interest rate decision':[3,3,3],
-'GDP (Q4) and PCE inflation':[2,2,2],'GDP (second estimate) and PCE inflation':[2,2,2],'US-China trade truce ends unless extended':[3,3,3],'Hearing on new US tariffs for 14 economies':[2,2,2]};
+'GDP (Q4) and PCE inflation':[2,2,2],'GDP (second estimate) and PCE inflation':[2,2,2],'US-China trade truce ends unless extended':[3,3,3],'Hearing on new US tariffs for 14 economies':[2,2,2],'Furniture and cabinet import tariff goes up':[1,1,1]};
 const SIZE={'Merger expected to close':1,'New CEO takes over':1,'Shareholder vote on merger':1,'Vote on sale to Salesforce':1};
 const BIGMOVE=new Set('chip soft auto air crypto'.split(' ')),TSIZE={ADP:2,UNH:3,CMG:3,PYPL:3,FDX:3,GEV:3,VRT:3,GLW:3,GILD:2,VRTX:2,BMRN:2,INSM:2};
 const size=v=>SIZE[bare(v.news)]||(/^FDA/.test(v.news)?HUGE.has(v.t)?1:MIDS.has(v.t)?2:3:0)||TSIZE[v.t]||((v.news==='Quarterly results'&&BIGMOVE.has(v.sec))?3:2);
@@ -511,15 +522,17 @@ const HUGE=new Set('RHHBY SNY NVS MRK BMY LLY PFE NVO JNJ ABBV AZN GSK AMGN BAYR
 const SZ=['','Small move','Medium move','Big move'];
 const mark=n=>`<i class="mk m${n}" role="img" aria-label="${tr(SZ[n])}"></i>`;
 // Free feeds, no key: economic dates from Compass Economic Calendar (built from Fed, BLS, BEA and Census schedules),
-// FDA dates from NewScience pdufa-calendar (CC BY 4.0, company statements). The saved lists E and A are the backup
-const SRC={ec:'https://compasseconomiccalendar.github.io/calendar.json',fda:'https://raw.githubusercontent.com/founden-bot/pdufa-calendar/main/data/fda-decision-dates.json'};
+// FDA dates from NewScience pdufa-calendar (CC BY 4.0, company statements), CEO changes and merger closings from events.json,
+// which update_events.py rebuilds every day from SEC filings. The saved lists E and A are the backup
+const SRC={ec:'https://compasseconomiccalendar.github.io/calendar.json',fda:'https://raw.githubusercontent.com/founden-bot/pdufa-calendar/main/data/fda-decision-dates.json',ev:'https://raw.githubusercontent.com/gulfam7878/market-news/main/events.json'};
 const ECT={macro_release_employment_situation:'job',macro_release_cpi:'cpi',macro_release_ppi:'ppi',macro_release_retail_sales:'ret',macro_release_jobless_claims:'clm',fomc_statement:'fed',fomc_minutes:'min',macro_release_gdp:'gdp',macro_release_pce:'pce'};
 const ECN={job:['Non-farm payrolls and unemployment','jobs',1,1],cpi:['CPI inflation','infl',1,1],ppi:['PPI wholesale inflation','infl',1,1],ret:['Retail sales','grow',1,1],clm:['Weekly jobless claims','weak',0],fed:['Fed interest rate decision','fed',1],min:['Fed meeting minutes','fed',1],gdp:['GDP and PCE inflation','gdp',1]};
 const TY=[['job',/payroll|^Unemployment/],['cpi',/^CPI/],['ppi',/^PPI/],['ret',/^Retail/],['clm',/jobless/],['fed',/interest rate/],['min',/minutes/],['gdp',/GDP|PCE/]],ty=n=>(TY.find(x=>x[1].test(n))||[])[0];
 let live2={};try{live2=JSON.parse(localStorage.getItem('feed2')||'{}')||{}}catch{}
 const DAY=/^\d{4}-\d\d-\d\d$/;
 const read={ec:j=>({at:Date.parse(j.generated_at_utc)||0,f:j.events.filter(e=>ECT[e.event_type]&&DAY.test(e.date_et)&&(!e.approximate||e.event_type==='fomc_minutes')).map(e=>[ECT[e.event_type],e.date_et,/^\d\d:\d\d$/.test(e.time_et)?e.time_et:''])}),
- fda:j=>({at:Date.parse(j.read_on)||0,f:j.decisions.filter(e=>e.company&&/^[A-Z.\-]{1,6}$/.test(e.ticker||'')).map(e=>[e.status==='waiting'&&DAY.test(e.date||'')&&e.quote?e.date:'',e.ticker,e.company,e.brand&&e.brand!==e.drug?`${e.drug} (${e.brand})`:e.drug])})};
+ fda:j=>({at:Date.parse(j.read_on)||0,f:j.decisions.filter(e=>e.company&&/^[A-Z.\-]{1,6}$/.test(e.ticker||'')).map(e=>[e.status==='waiting'&&DAY.test(e.date||'')&&e.quote?e.date:'',e.ticker,e.company,e.brand&&e.brand!==e.drug?`${e.drug} (${e.brand})`:e.drug])}),
+ ev:j=>({at:Date.parse(j.read_on)||0,f:j.events.filter(e=>DAY.test(e.date||'')&&/^[A-Z.\-]{1,6}$/.test(e.ticker||'')&&e.company).map(e=>[e.date,e.kind,e.ticker,e.company])})};
 const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 // Economic list: a saved date the fresh feed no longer has was moved, so it is dropped; new feed dates are added
 function eco(){const f=live2.ec&&live2.ec.f||[];if(f.length<20)return E;
@@ -529,18 +542,22 @@ function eco(){const f=live2.ec&&live2.ec.f||[];if(f.length<20)return E;
   add.push([x[1],x[2],k==='gdp'?two[0]&&two[1]?n[0]:two[0]?'GDP growth':'PCE inflation':n[3]?`${n[0]} (${MON[(+x[1].slice(5,7)+10)%12]})`:n[0],'','',n[1],n[2]])}
  return[...keep,...add]}
 // FDA list: the feed replaces saved rows of the companies it covers, so decided drugs disappear by themselves
-function ann(){const f=live2.fda&&live2.fda.f||[];if(f.length<20)return A;const has=new Set(f.map(x=>x[1])),seen=new Set();
+// SEC list: its CEO dates replace saved ones for the same company; a merger already saved for that day is not repeated
+const BYNEWS={ceo:['New CEO takes over',BOSS],close:['Merger expected to close',DEAL]};
+function known(){const f=(live2.ev&&live2.ev.f||[]).filter(x=>BYNEWS[x[1]]),has=new Set(f.filter(x=>x[1]==='ceo').map(x=>x[2]));
+ return[...A.filter(a=>!(a[4]===BYNEWS.ceo[0]&&has.has(a[2]))),...f.filter(x=>x[1]==='ceo'||!A.some(a=>a[4]===BYNEWS.close[0]&&a[0]===x[0]&&a[3].includes(x[3].split(' ')[0]))).map(([d,k,t,n])=>[d,'',t,n,BYNEWS[k][0],1,...BYNEWS[k][1]])]}
+function ann(){const A=known(),f=live2.fda&&live2.fda.f||[];if(f.length<20)return A;const has=new Set(f.map(x=>x[1])),seen=new Set();
  return[...A.filter(a=>!(/^FDA/.test(a[4])&&has.has(a[2]))),...f.filter(x=>x[0]&&!seen.has(x[0]+x[1]+x[3])&&seen.add(x[0]+x[1]+x[3])).map(([d,k,c,n])=>[d,'',k,c,'FDA decision on '+n,2,...(HUGE.has(k)?['The FDA approves it, and new sales can start.','The FDA rejects it or asks for more data. The company sells many other drugs, so the fall is usually small.']:DRUG)])]}
 let tried2=0;
 async function refresh2(){if(Date.now()-tried2<216e5)return;tried2=Date.now();let ok=0;
- await Promise.all(Object.keys(SRC).map(async k=>{try{const q=await fetch(SRC[k],{cache:'no-cache'});if(!q.ok)throw 0;const v=read[k](await q.json());if(v.f.length<20)throw 0;live2[k]=v;ok++}catch{tried2=Date.now()-213e5}}));
+ await Promise.all(Object.keys(SRC).map(async k=>{try{const q=await fetch(SRC[k],{cache:'no-cache'});if(!q.ok)throw 0;const v=read[k](await q.json());if(k!=='ev'&&v.f.length<20||!v.at)throw 0;live2[k]=v;ok++}catch{tried2=Date.now()-213e5}}));
  if(ok){try{localStorage.setItem('feed2',JSON.stringify(live2))}catch{}build();draw()}}
 // A deadline on a closed day (weekend or US market holiday) is listed on the next trading day, when the stock can react
 const SHUT=new Set('2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' '));
 const trade=d=>{let x=new Date(d+'T12:00:00Z');while(x.getUTCDay()%6===0||SHUT.has(x.toISOString().slice(0,10)))x=new Date(+x+864e5);return x.toISOString().slice(0,10)};
 const base=()=>[
 ...eco().map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,mk:1,news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
-...ann().map(([d,t,tk,n,news,ok,g,b])=>({...when(ok===2?trade(d):d,t),dl:ok===2&&trade(d)!==d?d:'',...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
+...ann().map(([d,t,tk,n,news,ok,g,b])=>({...when(ok===2?trade(d):d,t),dl:ok===2&&trade(d)!==d?d:'',cl:ok===1&&trade(d)!==d,...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
 // Company results: saved list, refreshed from the free OhEarningsCal feed (S&P 500 and Nasdaq-100, about 30 days ahead)
 const FEED=['sp500','nasdaq100'].map(n=>`https://earnings.beavern.com/ics/${n}.ics`);
 const IND=[['chip',/semiconductor/i],['soft',/software|internet|computer (services|programming)|advertising|data processing/i],['bank',/bank|savings/i],['health',/pharma|biotech|medical|health|hospital|surgical|drug/i],['oil',/oil|gas production|petrol|coal/i],['air',/air freight|airline|passenger/i],['util',/electric util|power gen|natural gas dist|water supply/i],['def',/aerospace|military|defen/i],['tel',/telecom|cable|broadcast/i],['home',/real estate|homebuild|building operators/i],['auto',/auto manu|motor vehicle/i],['shop',/retail|store|restaurant|food|beverage|apparel|hotel|consumer|package goods|distillers/i],['fin',/insur|invest|finance|asset manage/i],['ind',/industrial|machinery|metal|steel|chemical|construction|railroad|truck|electrical|container/i]];
@@ -563,9 +580,9 @@ async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
 const PAL=['#1e5fd0','#b3261e','#0d7a5f','#6a3fc4','#8a4b08','#a3286b','#0b6f8a','#4a5568'];
 const icon=v=>{if(v.ix)return `<span class="lg" style="background:${K[v.ix].c}" aria-hidden="true"><svg viewBox="0 0 24 24">${K[v.ix].s}</svg></span>`;let h=0;for(const c of v.t)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="lg" style="background:${PAL[h%8]};font-size:${v.t.length>4?12:v.t.length>3?14:v.t.length>2?16:20}px" aria-hidden="true">${esc(v.t)}</span>`};
 const due=d=>{const x=ist({weekday:'long',day:'numeric',month:'long'},new Date(d+'T12:00:00+05:30'));return lang==='hi'?`आखिरी तारीख ${x} है, तब बाज़ार बंद है। खबर पहले भी आ सकती है`:`Deadline is ${x}, when the market is closed. News can come earlier`};
-const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${esc(newsName(v.news))}</h3>`:`<h3>${mark(size(v))}${esc(tr(v.n))}${shock(v)?` <span role="img" aria-label="${tr('Can surprise')}">⚡</span>`:''}</h3><p class="nw">${esc(newsName(v.news))}</p>`}<p class="tm">${v.dl?due(v.dl):v.ok===2?tr('By this date, can come earlier'):v.w()}${v.mk?'':' · '+tr(SZ[size(v)])}</p></div></div>${v.mk?`<p class="wt">${esc(tr(WHAT[bare(v.news)]||''))}</p><dl class="ix">${['S&P 500','Nasdaq','Dow'].map((n,i)=>`<div><dt>${mark(ISIZE[bare(v.news)][i])}${esc(n)}</dt><dd>${esc(tr(IDX[v.ix][i]))}</dd></div>`).join('')}</dl>`:''}<div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span>${shock(v)?`<b aria-hidden="true">⚡</b><span>${esc(tr(shock(v)))}</span>`:''}</div></div>`;
+const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${esc(newsName(v.news))}</h3>`:`<h3>${mark(size(v))}${esc(tr(v.n))}${shock(v)?` <span role="img" aria-label="${tr('Can surprise')}">⚡</span>`:''}</h3><p class="nw">${esc(newsName(v.news))}</p>`}<p class="tm">${v.dl?due(v.dl):v.ok===2?tr('By this date, can come earlier'):v.cl?tr('Market closed this day'):v.w()}${v.mk?'':' · '+tr(SZ[size(v)])}</p></div></div>${v.mk?`<p class="wt">${esc(tr(WHAT[bare(v.news)]||''))}</p><dl class="ix">${['S&P 500','Nasdaq','Dow'].map((n,i)=>`<div><dt>${mark(ISIZE[bare(v.news)][i])}${esc(n)}</dt><dd>${esc(tr((IDXN[bare(v.news)]||IDX[v.ix])[i]))}</dd></div>`).join('')}</dl>${TOUCH[v.news]?`<p class="wt"><b>${tr('Stocks it can move')}</b></p><dl class="ix st">${TOUCH[v.news].map(([k,n,m,w])=>`<div><dt>${mark(m)}${esc(n)}</dt><dd>${esc(tr(w))}</dd></div>`).join('')}</dl>`:''}`:''}<div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span>${shock(v)?`<b aria-hidden="true">⚡</b><span>${esc(tr(shock(v)))}</span>`:''}</div></div>`;
 // Filter buttons: 1 small, 2 medium, 3 big, 4 can surprise, 0 everything. Index news counts if any of its three indexes has that mark
-let flt=0;const hit=v=>!flt||(flt===4?!!shock(v):v.mk?ISIZE[bare(v.news)].includes(flt):size(v)===flt);
+let flt=0;const hit=v=>!flt||(flt===4?!!shock(v):v.mk?ISIZE[bare(v.news)].includes(flt)||(TOUCH[v.news]||[]).some(x=>x[2]===flt):size(v)===flt);
 $('key').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=flt===+b.dataset.f?0:+b.dataset.f;for(const x of $('key').querySelectorAll('button'))x.setAttribute('aria-pressed',+x.dataset.f===flt);draw()};
 const open=new Set(),MAX=8;let last='';
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),end=day(DAYS),G=new Map(flt?[]:[[d0,[]],[d1,[]]]);
@@ -575,8 +592,8 @@ function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0)
  const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'}),s=open.has(k)||a.length<=MAX+1?a:a.slice(0,MAX);
   return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${s.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>${s.length<a.length?`<button class="gl" data-k="${k}">${lang==='hi'?`${a.length-s.length} और दिखाएँ`:`Show ${a.length-s.length} more`}</button>`:''}`}).join('')||`<p class="none">${tr('No such news in the next two weeks.')}</p>`;
  if(h!==last)$('list').innerHTML=last=h;
- const hi=lang==='hi',day2=s=>nice(key(new Date(s)),{day:'numeric',month:'long'}),row=(s,a,b)=>s?(hi?`${b}, ${day2(s)}`:`${a}, ${day2(s)}`):'',L=[row(stamp,'company results (OhEarningsCal)','कंपनियों के नतीजे (OhEarningsCal)'),row(live2.ec&&live2.ec.at,'economic news (Compass Economic Calendar)','आर्थिक खबरें (Compass Economic Calendar)'),row(live2.fda&&live2.fda.at,'FDA decisions (NewScience, CC BY 4.0)','FDA के फैसले (NewScience, CC BY 4.0)')].filter(Boolean).join('; '),ck=nice(UPDATED,{day:'numeric',month:'long',year:'numeric'});
- $('old').textContent=hi?(L?`ये अपने आप अपडेट होती हैं: ${L}। `:'')+`बाकी तारीखें, जैसे विलय, टैरिफ और CEO, ${ck} को जाँची गईं और खुद अपडेट नहीं होतीं।`:(L?`These update by themselves: ${L}. `:'')+`Other dates, such as mergers, tariffs and CEO changes, were checked on ${ck} and do not update by themselves.`}
+ const hi=lang==='hi',day2=s=>nice(key(new Date(s)),{day:'numeric',month:'long'}),row=(s,a,b)=>s?(hi?`${b}, ${day2(s)}`:`${a}, ${day2(s)}`):'',L=[row(stamp,'company results (OhEarningsCal)','कंपनियों के नतीजे (OhEarningsCal)'),row(live2.ec&&live2.ec.at,'economic news (Compass Economic Calendar)','आर्थिक खबरें (Compass Economic Calendar)'),row(live2.fda&&live2.fda.at,'FDA decisions (NewScience, CC BY 4.0)','FDA के फैसले (NewScience, CC BY 4.0)'),row(live2.ev&&live2.ev.at,'CEO changes and merger closings (SEC filings)','CEO बदलाव और विलय की तारीखें (SEC के कागज़)')].filter(Boolean).join('; '),ck=nice(UPDATED,{day:'numeric',month:'long',year:'numeric'});
+ $('old').textContent=hi?(L?`ये अपने आप अपडेट होती हैं: ${L}। `:'')+`बाकी तारीखें, जैसे वोट, टैरिफ और इवेंट, ${ck} को जाँची गईं और खुद अपडेट नहीं होतीं।`:(L?`These update by themselves: ${L}. `:'')+`Other dates, such as votes, tariffs and events, were checked on ${ck} and do not update by themselves.`}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);draw()}};paint();
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){open.add(b.dataset.k);draw()}};
 // Live tabs: TradingView's free widgets, no key or account. Each reloads after 30 minutes
