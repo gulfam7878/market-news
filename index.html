@@ -365,6 +365,8 @@ const HI={
 'If Virginia says no, Dominion can fall sharply.':'वर्जीनिया मना कर दे, तो Dominion का शेयर तेज़ी से गिर सकता है।','If the FDA says no, the stock can fall sharply.':'FDA मना कर दे, तो शेयर तेज़ी से गिर सकता है।',
 'A sudden jump in unpaid loans, or a cut in the outlook, can hit the stock hard.':'डूबे कर्ज़ अचानक बढ़ें, या कंपनी आगे का अनुमान घटाए, तो शेयर तेज़ी से गिर सकता है।','A sudden jump in unpaid card bills, or a cut in the outlook, can hit the stock hard.':'कार्ड के न चुकाए बिल अचानक बढ़ें, या कंपनी आगे का अनुमान घटाए, तो शेयर तेज़ी से गिर सकता है।',
 'Bad news on a key drug or product, or a cut in the outlook, can hit the stock hard.':'किसी बड़ी दवा या प्रोडक्ट पर बुरी खबर आए, या कंपनी आगे का अनुमान घटाए, तो शेयर तेज़ी से गिर सकता है।',
+'GDP and PCE inflation':'GDP और PCE महंगाई','PCE inflation':'PCE महंगाई','GDP growth':'GDP (अर्थव्यवस्था का विकास)','The price measure the Fed watches most.':'महंगाई का वह आँकड़ा जिसे फेड सबसे ज़्यादा देखता है।','How fast the US economy grew.':'अमेरिका की अर्थव्यवस्था कितनी तेज़ी से बढ़ी।',
+'The FDA approves it, and new sales can start.':'FDA मंज़ूरी दे और नई बिक्री शुरू हो।','The FDA rejects it or asks for more data. The company sells many other drugs, so the fall is usually small.':'FDA नामंज़ूर करे या और डेटा माँगे। कंपनी की और भी कई दवाएँ हैं, इसलिए गिरावट आमतौर पर छोटी होती है।',
 'Small':'छोटा','Medium':'मध्यम','Big':'बड़ा',
 'How much the news usually moves the price, up or down. Tap one to see only that news.':'खबर से दाम आमतौर पर कितना हिलता है, ऊपर या नीचे। सिर्फ़ वैसी खबरें देखने के लिए नीचे दबाएँ।','No such news in the next two weeks.':'अगले दो हफ़्तों में ऐसी कोई खबर नहीं है।',
 "The whole market feels it, because rates affect every company.":"पूरे बाज़ार पर असर, क्योंकि ब्याज दर हर कंपनी को छूती है।",
@@ -459,6 +461,9 @@ const when=(d,t)=>{if(!t)return{k:d,w:()=>tr('Time not announced'),end:+at(d,'20
 const line=l=>l.trim().split('|');
 // Market-wide news: what it is, and what it means for each index on its own
 const WHAT={
+"GDP and PCE inflation":"How fast the economy grew, and the price measure the Fed watches most.",
+"PCE inflation":"The price measure the Fed watches most.",
+"GDP growth":"How fast the US economy grew.",
 "Goods trade balance":"How much more goods the US bought from abroad than it sold.",
 "Trade balance":"How much more the US bought from abroad than it sold, including services.",
 "Chicago PMI":"Whether business around Chicago is growing. Above 50 means growth.",
@@ -492,21 +497,47 @@ shock:["Companies that import or export can be hit.", "Chip and phone makers dep
 const bare=s=>s.replace(/ \((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)$/,'');
 // Usual size of the move: 1 small, 2 medium, 3 big. A judgement from past patterns, not a calculation.
 // Index news is rated for each index on its own [S&P 500, Nasdaq, Dow], company news for that company's stock
-const ISIZE={'Goods trade balance':[1,1,1],'Trade balance':[1,1,1],'Chicago PMI':[1,1,1],'Weekly jobless claims':[1,1,1],'Fed meeting minutes':[2,2,1],'ISM manufacturing PMI':[2,1,2],'ISM services PMI':[2,1,2],'Retail sales':[2,1,2],'Michigan consumer sentiment':[2,1,2],
-'JOLTS job openings':[2,1,2],'ADP employment':[2,1,2],'Non-farm payrolls':[3,2,3],'Unemployment rate':[3,2,3],'Non-farm payrolls and unemployment':[3,2,3],'CPI inflation':[3,3,2],'PPI wholesale inflation':[2,2,1],'Employment cost index':[2,2,1],'Fed interest rate decision':[3,3,3],
+const ISIZE={'GDP and PCE inflation':[2,2,2],'PCE inflation':[2,2,2],'GDP growth':[2,2,2],'Goods trade balance':[1,1,1],'Trade balance':[1,1,1],'Chicago PMI':[1,1,1],'Weekly jobless claims':[1,1,1],'Fed meeting minutes':[2,2,1],'ISM manufacturing PMI':[2,1,2],'ISM services PMI':[2,1,2],'Retail sales':[2,1,2],'Michigan consumer sentiment':[2,1,2],
+'JOLTS job openings':[2,1,2],'ADP employment':[2,1,2],'Non-farm payrolls':[3,3,3],'Unemployment rate':[3,3,3],'Non-farm payrolls and unemployment':[3,3,3],'CPI inflation':[3,3,2],'PPI wholesale inflation':[2,2,1],'Employment cost index':[2,2,1],'Fed interest rate decision':[3,3,3],
 'GDP (Q4) and PCE inflation':[2,2,2],'GDP (second estimate) and PCE inflation':[2,2,2],'US-China trade truce ends unless extended':[3,3,3],'Hearing on new US tariffs for 14 economies':[2,2,2]};
 const SIZE={'Merger expected to close':1,'New CEO takes over':1,'Shareholder vote on merger':1,'Vote on sale to Salesforce':1};
 const BIGMOVE=new Set('chip soft auto air crypto'.split(' ')),TSIZE={ADP:2,UNH:3,CMG:3,PYPL:3,FDX:3,GEV:3,VRT:3,GLW:3,GILD:2,VRTX:2,BMRN:2,INSM:2};
-const size=v=>SIZE[bare(v.news)]||TSIZE[v.t]||(/^FDA/.test(v.news)||(v.news==='Quarterly results'&&BIGMOVE.has(v.sec))?3:2);
+const size=v=>SIZE[bare(v.news)]||(/^FDA/.test(v.news)?HUGE.has(v.t)?1:MIDS.has(v.t)?2:3:0)||TSIZE[v.t]||((v.news==='Quarterly results'&&BIGMOVE.has(v.sec))?3:2);
 // Company news with a small or medium mark that can still shock: what the shock would be. Big news needs no warning
 const SHOCK={'Merger expected to close':'If the deal is called off at the last minute, the stock can fall sharply.','Shareholder vote on merger':'If shareholders say no, the stock can fall sharply.','Vote on sale to Salesforce':'If shareholders say no, the stock can fall sharply.','Virginia decides on their merger':'If Virginia says no, Dominion can fall sharply.'},
 SSEC={bank:'A sudden jump in unpaid loans, or a cut in the outlook, can hit the stock hard.',card:'A sudden jump in unpaid card bills, or a cut in the outlook, can hit the stock hard.',health:'Bad news on a key drug or product, or a cut in the outlook, can hit the stock hard.'};
-const shock=v=>v.mk||size(v)>2?'':SHOCK[v.news]||(/^FDA/.test(v.news)?'If the FDA says no, the stock can fall sharply.':v.news==='Quarterly results'?SSEC[v.sec]||'':'');
+const shock=v=>v.mk||size(v)>2?'':SHOCK[v.news]||(/^FDA/.test(v.news)&&size(v)===2?'If the FDA says no, the stock can fall sharply.':v.news==='Quarterly results'?SSEC[v.sec]||'':'');
+const HUGE=new Set('RHHBY SNY NVS MRK BMY LLY PFE NVO JNJ ABBV AZN GSK AMGN BAYRY TAK ALPMY ESALY OTSKY'.split(' ')),MIDS=new Set('GILD VRTX BMRN INSM REGN ARGX EXEL VTRS BIIB JAZZ INCY UTHR TEVA NBIX ALNY'.split(' '));
 const SZ=['','Small move','Medium move','Big move'];
 const mark=n=>`<i class="mk m${n}" role="img" aria-label="${tr(SZ[n])}"></i>`;
-const base=[
-...E.map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,mk:1,news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
-...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
+// Free feeds, no key: economic dates from Compass Economic Calendar (built from Fed, BLS, BEA and Census schedules),
+// FDA dates from NewScience pdufa-calendar (CC BY 4.0, company statements). The saved lists E and A are the backup
+const SRC={ec:'https://compasseconomiccalendar.github.io/calendar.json',fda:'https://raw.githubusercontent.com/founden-bot/pdufa-calendar/main/data/fda-decision-dates.json'};
+const ECT={macro_release_employment_situation:'job',macro_release_cpi:'cpi',macro_release_ppi:'ppi',macro_release_retail_sales:'ret',macro_release_jobless_claims:'clm',fomc_statement:'fed',fomc_minutes:'min',macro_release_gdp:'gdp',macro_release_pce:'pce'};
+const ECN={job:['Non-farm payrolls and unemployment','jobs',1,1],cpi:['CPI inflation','infl',1,1],ppi:['PPI wholesale inflation','infl',1,1],ret:['Retail sales','grow',1,1],clm:['Weekly jobless claims','weak',0],fed:['Fed interest rate decision','fed',1],min:['Fed meeting minutes','fed',1],gdp:['GDP and PCE inflation','gdp',1]};
+const TY=[['job',/payroll|^Unemployment/],['cpi',/^CPI/],['ppi',/^PPI/],['ret',/^Retail/],['clm',/jobless/],['fed',/interest rate/],['min',/minutes/],['gdp',/GDP|PCE/]],ty=n=>(TY.find(x=>x[1].test(n))||[])[0];
+let live2={};try{live2=JSON.parse(localStorage.getItem('feed2')||'{}')||{}}catch{}
+const DAY=/^\d{4}-\d\d-\d\d$/;
+const read={ec:j=>({at:Date.parse(j.generated_at_utc)||0,f:j.events.filter(e=>ECT[e.event_type]&&DAY.test(e.date_et)&&(!e.approximate||e.event_type==='fomc_minutes')).map(e=>[ECT[e.event_type],e.date_et,/^\d\d:\d\d$/.test(e.time_et)?e.time_et:''])}),
+ fda:j=>({at:Date.parse(j.read_on)||0,f:j.decisions.filter(e=>e.company&&/^[A-Z.\-]{1,6}$/.test(e.ticker||'')).map(e=>[e.status==='waiting'&&DAY.test(e.date||'')&&e.quote?e.date:'',e.ticker,e.company,e.brand&&e.brand!==e.drug?`${e.drug} (${e.brand})`:e.drug])})};
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+// Economic list: a saved date the fresh feed no longer has was moved, so it is dropped; new feed dates are added
+function eco(){const f=live2.ec&&live2.ec.f||[];if(f.length<20)return E;
+ const g=k=>k==='pce'?'gdp':k,have=new Set(f.map(x=>g(x[0])+x[1])),last={},fresh=Date.now()-live2.ec.at<14*864e5;for(const x of f)if(!(last[g(x[0])]>x[1]))last[g(x[0])]=x[1];
+ const keep=E.filter(e=>{const k=ty(e[2]);return!k||!fresh||have.has(k+e[0])||!(e[0]<=last[k])}),own=new Set(keep.map(e=>ty(e[2])+e[0])),add=[];
+ for(const x of f){const k=g(x[0]);if(own.has(k+x[1]))continue;own.add(k+x[1]);const n=ECN[k],two=k==='gdp'&&['gdp','pce'].map(z=>f.some(y=>y[0]===z&&y[1]===x[1]));
+  add.push([x[1],x[2],k==='gdp'?two[0]&&two[1]?n[0]:two[0]?'GDP growth':'PCE inflation':n[3]?`${n[0]} (${MON[(+x[1].slice(5,7)+10)%12]})`:n[0],'','',n[1],n[2]])}
+ return[...keep,...add]}
+// FDA list: the feed replaces saved rows of the companies it covers, so decided drugs disappear by themselves
+function ann(){const f=live2.fda&&live2.fda.f||[];if(f.length<20)return A;const has=new Set(f.map(x=>x[1])),seen=new Set();
+ return[...A.filter(a=>!(/^FDA/.test(a[4])&&has.has(a[2]))),...f.filter(x=>x[0]&&!seen.has(x[0]+x[1]+x[3])&&seen.add(x[0]+x[1]+x[3])).map(([d,k,c,n])=>[d,'',k,c,'FDA decision on '+n,2,...(HUGE.has(k)?['The FDA approves it, and new sales can start.','The FDA rejects it or asks for more data. The company sells many other drugs, so the fall is usually small.']:DRUG)])]}
+let tried2=0;
+async function refresh2(){if(Date.now()-tried2<216e5)return;tried2=Date.now();let ok=0;
+ await Promise.all(Object.keys(SRC).map(async k=>{try{const q=await fetch(SRC[k],{cache:'no-cache'});if(!q.ok)throw 0;const v=read[k](await q.json());if(v.f.length<20)throw 0;live2[k]=v;ok++}catch{tried2=Date.now()-213e5}}));
+ if(ok){try{localStorage.setItem('feed2',JSON.stringify(live2))}catch{}build();draw()}}
+const base=()=>[
+...eco().map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,mk:1,news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
+...ann().map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),mk:!n,o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
 // Company results: saved list, refreshed from the free OhEarningsCal feed (S&P 500 and Nasdaq-100, about 30 days ahead)
 const FEED=['sp500','nasdaq100'].map(n=>`https://earnings.beavern.com/ics/${n}.ics`);
 const IND=[['chip',/semiconductor/i],['soft',/software|internet|computer (services|programming)|advertising|data processing/i],['bank',/bank|savings/i],['health',/pharma|biotech|medical|health|hospital|surgical|drug/i],['oil',/oil|gas production|petrol|coal/i],['air',/air freight|airline|passenger/i],['util',/electric util|power gen|natural gas dist|water supply/i],['def',/aerospace|military|defen/i],['tel',/telecom|cable|broadcast/i],['home',/real estate|homebuild|building operators/i],['auto',/auto manu|motor vehicle/i],['shop',/retail|store|restaurant|food|beverage|apparel|hotel|consumer|package goods|distillers/i],['fin',/insur|invest|finance|asset manage/i],['ind',/industrial|machinery|metal|steel|chemical|construction|railroad|truck|electrical|container/i]];
@@ -520,7 +551,7 @@ try{const c=JSON.parse(localStorage.getItem('feed1')||'null');if(c&&Array.isArra
 function build(){const near=(a,b)=>Math.abs(Date.parse(a.d)-Date.parse(b.d))<45*864e5,m=new Map(feed.map(v=>[v.t,v])),out=[];
  for(const s of saved){const v=m.get(s.t);if(v&&near(s,v)&&(v.h||!s.own))continue;out.push({...s,sp:!!v,h:s.h||(v&&v.d===s.d?v.h:undefined)});if(v&&near(s,v))m.delete(s.t)}
  for(const v of m.values()){const s=saved.find(x=>x.t===v.t);out.push({...v,ok:!!v.h,n:s?s.n:v.n,h:(s&&T[v.t])||v.h})}
- all=[...base,...out.map(v=>{const sec=SX[v.t]||(IND.find(x=>x[1].test(v.i||''))||['gen'])[0],w=SEC[sec];return{sec,...when(v.d,v.h),t:v.t,n:v.n,news:'Quarterly results',ok:v.ok,o:BIG.has(v.t)?1:v.sp?2.5:3,g:w[0],b:w[1]}})]}
+ all=[...base(),...out.map(v=>{const sec=SX[v.t]||(IND.find(x=>x[1].test(v.i||''))||['gen'])[0],w=SEC[sec];return{sec,...when(v.d,v.h),t:v.t,n:v.n,news:'Quarterly results',ok:v.ok,o:BIG.has(v.t)?1:v.sp?2.5:3,g:w[0],b:w[1]}})]}
 build();
 async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
  try{const x=await Promise.all(FEED.map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()}))),m=new Map();for(const v of x.flatMap(parse))if(v.d>=key(new Date(Date.now()-3*864e5)))m.set(v.t,v);
@@ -540,9 +571,8 @@ function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0)
  const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'}),s=open.has(k)||a.length<=MAX+1?a:a.slice(0,MAX);
   return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${s.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>${s.length<a.length?`<button class="gl" data-k="${k}">${lang==='hi'?`${a.length-s.length} और दिखाएँ`:`Show ${a.length-s.length} more`}</button>`:''}`}).join('')||`<p class="none">${tr('No such news in the next two weeks.')}</p>`;
  if(h!==last)$('list').innerHTML=last=h;
- const age=(now-Date.parse(UPDATED))/864e5;const up=stamp&&nice(key(new Date(stamp)),{day:'numeric',month:'long'}),ck=nice(UPDATED,{day:'numeric',month:'long',year:'numeric'});
- $('old').textContent=lang==='hi'?(up?`S&P 500 और Nasdaq-100 कंपनियों के नतीजों की तारीखें ${up} को अपडेट हुईं (स्रोत: OhEarningsCal)। बाकी`:'')+` तारीखें ${ck} को जाँची गईं।${age>10?' ये पुरानी हो रही हैं, इसलिए कुछ तारीखें बदली या छूटी हो सकती हैं।':' कंपनियाँ इन्हें बदल सकती हैं।'}`
-  :(stamp?`S&P 500 and Nasdaq-100 result dates updated ${nice(key(new Date(stamp)),{day:'numeric',month:'long'})}, from OhEarningsCal. Other dates`:'Dates')+` checked on ${nice(UPDATED,{day:'numeric',month:'long',year:'numeric'})}.${age>10?' This is getting old, so some dates may have changed or be missing.':' Companies can still change them.'}`}
+ const hi=lang==='hi',day2=s=>nice(key(new Date(s)),{day:'numeric',month:'long'}),row=(s,a,b)=>s?(hi?`${b}, ${day2(s)}`:`${a}, ${day2(s)}`):'',L=[row(stamp,'company results (OhEarningsCal)','कंपनियों के नतीजे (OhEarningsCal)'),row(live2.ec&&live2.ec.at,'economic news (Compass Economic Calendar)','आर्थिक खबरें (Compass Economic Calendar)'),row(live2.fda&&live2.fda.at,'FDA decisions (NewScience, CC BY 4.0)','FDA के फैसले (NewScience, CC BY 4.0)')].filter(Boolean).join('; '),ck=nice(UPDATED,{day:'numeric',month:'long',year:'numeric'});
+ $('old').textContent=hi?(L?`ये अपने आप अपडेट होती हैं: ${L}। `:'')+`बाकी तारीखें, जैसे विलय, टैरिफ और CEO, ${ck} को जाँची गईं और खुद अपडेट नहीं होतीं।`:(L?`These update by themselves: ${L}. `:'')+`Other dates, such as mergers, tariffs and CEO changes, were checked on ${ck} and do not update by themselves.`}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);draw()}};paint();
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){open.add(b.dataset.k);draw()}};
 // Live tabs: TradingView's free widgets, no key or account. Each reloads after 30 minutes
@@ -554,5 +584,5 @@ function live(id){const L=LIVE[id];if(!L||Date.now()-(L.at||0)<18e5)return;L.at=
 let view='news';
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('seg').children){x.setAttribute('aria-pressed',x===b);$(x.dataset.v).hidden=x!==b}live(view)};
 setInterval(()=>{if(!document.hidden)live(view)},6e4);
-draw();refresh();setInterval(()=>{draw();if(!document.hidden)refresh()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();refresh()}});
+draw();refresh();refresh2();setInterval(()=>{draw();if(!document.hidden){refresh();refresh2()}},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();refresh();refresh2()}});
 }</script></body></html>
