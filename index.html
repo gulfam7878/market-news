@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Upcoming stock news</title>
-<meta name="claude:search" content="Simple list of US stocks and indexes with scheduled news in the next two weeks: earnings, economic data, Fed news, launches and splits. Today is on top, then tomorrow and each day after, and the list moves forward by itself. Each item shows the news and why a good or bad outcome could lift or hurt the stock. A button at the top switches between English and Hindi. A second tab shows a live US economic calendar. Black screen with glossy glass icons, Indian time, no prices. Also: earnings calendar, catalyst calendar.">
+<meta name="claude:search" content="Simple list of US stocks and indexes with scheduled news in the next two weeks: earnings, economic data, Fed news, mergers, FDA drug decisions, tariffs and CEO changes. Today is on top, then tomorrow and each day after, and the list moves forward by itself. Each item shows the news and why a good or bad outcome could lift or hurt the stock. A button at the top switches between English and Hindi. Two more tabs show a live US economic calendar and breaking stock news. Black screen with glossy glass icons, Indian time, no prices. Also: earnings calendar, catalyst calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+Devanagari:wght@400..800&display=swap">
 <style>
@@ -24,12 +24,14 @@ h3{font-size:18px;line-height:1.25;font-weight:700}.nw{font-weight:600;margin-to
 button{font:inherit;font-weight:600;color:inherit;width:100%;min-height:52px;margin-top:10px;cursor:pointer}button:active{background:#ffffff33}:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-top:16px}.seg button{margin:0;min-height:46px;border:0;border-radius:14px;background:none}.seg [aria-pressed=true]{background:linear-gradient(#fff,#d3d9e3);color:#000}
 .wg{height:75vh;min-height:520px;overflow:hidden;margin-top:12px}.wg iframe{display:block;color-scheme:light}[hidden]{display:none!important}
+#seg{grid-template-columns:repeat(3,minmax(0,1fr))}#seg button{padding:0 4px;font-size:15px}
 header{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-items:flex-end;gap:12px}header>div:first-child{flex:1 1 300px}#lang{flex:0 0 176px;margin:0 0 0 auto}#lang button{min-height:44px;font-size:15px;padding:0 8px}:lang(hi) h1{line-height:1.25}:lang(hi) h1+.dim{margin-top:2px}
 .none{padding:16px;color:var(--dim)}.ft{margin-top:32px;font-size:15px}
 </style></head><body><main>
 <header><div><h1 data-en="Upcoming stock news">Upcoming stock news</h1><p class="dim" id="sub"></p></div><div class="gl seg" id="lang" role="group" aria-label="Language"><button data-l="en" lang="en" aria-pressed="true">English</button><button data-l="hi" lang="hi" aria-pressed="false">हिंदी</button></div></header>
-<div class="gl seg" id="seg"><button data-v="news" aria-pressed="true" data-en="Stock news">Stock news</button><button data-v="live" aria-pressed="false" data-en="Live calendar">Live calendar</button></div>
-<section id="live" hidden><p class="dim" style="margin-top:14px" data-en="US economic news that moves the indexes. It updates by itself.">US economic news that moves the indexes. It updates by itself.</p><div class="gl wg" id="wg"></div><p class="dim" id="lm" style="margin-top:10px" data-en="Loading. This needs the internet.">Loading. This needs the internet.</p></section>
+<div class="gl seg" id="seg"><button data-v="news" aria-pressed="true" data-en="Stock news">Stock news</button><button data-v="live" aria-pressed="false" data-en="Live calendar">Live calendar</button><button data-v="hot" aria-pressed="false" data-en="Breaking news">Breaking news</button></div>
+<section id="live" hidden><p class="dim" style="margin-top:14px" data-en="US economic news that moves the indexes. It updates by itself.">US economic news that moves the indexes. It updates by itself.</p><div class="gl wg"></div><p class="dim lm" style="margin-top:10px" data-en="Loading. This needs the internet.">Loading. This needs the internet.</p></section>
+<section id="hot" hidden><p class="dim" style="margin-top:14px" data-en="Sudden news about stocks, such as lawsuits, big orders or a CEO leaving. It updates by itself.">Sudden news about stocks, such as lawsuits, big orders or a CEO leaving. It updates by itself.</p><div class="gl wg"></div><p class="dim lm" style="margin-top:10px" data-en="Loading. This needs the internet.">Loading. This needs the internet.</p></section>
 <section id="news"><div id="list"></div>
 <p class="dim ft" id="old"></p>
 <p class="dim ft" data-en="Arrows show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.">Arrows show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.</p></section>
@@ -44,6 +46,7 @@ grow:{c:'#0d7a5f',s:'<path d="M4 20h16M6 16v-4M11 16V8M16 16V4"/>'},
 weak:{c:'#8a4b08',s:'<circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 2 0 3 .4 4 1M16 18h6"/>'},
 trade:{c:'#0b6f8a',s:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>'},
 fed:{c:'#6a3fc4',s:'<path d="M3 9l9-5 9 5zM5 20h14M7 10v7M12 10v7M17 10v7"/>'},
+shock:{c:'#a83a12',s:'<path d="M13 2L5 14h6l-1 8 9-12h-6z"/>'},
 gdp:{c:'#a3286b',s:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'}};
 const E=[
 ['2026-12-28','08:30','Goods trade balance (Nov)','-$145.8B','-$149.7B','trade',0],
@@ -265,44 +268,41 @@ const S=`12-29|TAYD|Taylor Devices|0.94|E
 03-03|NVDA|Nvidia||E`;
 const T={JPM:'06:45',MS:'07:30',C:'08:00',GS:'07:30',NFLX:'16:01',COF:'16:05',TMUS:'16:05',STZ:'a',AAPL:'a',MSFT:'a',TSLA:'a',META:'a',GOOGL:'a',AMZN:'a',NVDA:'a',AMD:'a',PLTR:'a'};
 const BIG=new Set('JPM BAC GS MS C WFC NFLX TSLA MSFT META AAPL GOOGL AMZN NVDA AMD INTC V MA UNH JNJ XOM LLY PLTR IBM BA WMT DIS COIN KO QCOM'.split(' '));
-// MM-DD|ticker|company|new:old shares
-const P=`12-28|ADBT|Advasa Holdings|1:100
-12-28|BRQL|Dynamic Aerospace Systems|1:125
-12-28|ENLV|Enlivex|1:5
-12-28|NIVF|NewGen Global|1:200
-12-28|PULM|Pulmatrix|1:8
-12-28|SMX|SMX (Security Matters)|1:3.7374
-12-28|SRTM|Stratum Holdings|1:20
-12-28|TCRX|TScan Therapeutics|1:50
-12-28|TDTH|Trident Digital Tech|1:100
-12-28|TRAW|Traws Pharma|1:15
-12-28|VTGN|Vistagen|1:30
-12-28|YOUL|Youlife Group|1:20
-12-29|AIDX|20/20 Biolabs|1:20
-12-29|BOXL|Boxlight|1:12
-12-29|DUO|Fangdd Network|1:10
-12-29|FFAI|Faraday Future|1:80
-12-29|HOWL|Werewolf Therapeutics|1:16
-12-29|HRIBF|Horiba|5:1
-12-29|JEM|707 Cayman|1:20
-12-29|KTTA|Pasithea Therapeutics|1:20
-12-29|MIRA|Mira Pharmaceuticals|1:60
-12-29|SES|SES AI|1:20
-12-31|WHLR|Wheeler REIT|1:5
-01-04|RWT|Redwood Trust|1:5
-01-05|HRBAY|Horiba ADR|2:1
-01-06|BDRX|Biodexa|1:40
-01-12|HKD|AMTD Digital|1:200
-01-15|MNY|MoneyHero|1:10
-01-15|PPBT|Purple Biotech|1:5
-01-20|IQ|iQIYI|1:20
-01-21|GSUN|Golden Sun Technology|1:15`;
-// Other announcements: [date, New York time, ticker, company, news, confirmed, good, bad]
+// Other announcements: [date, New York time, ticker or @kind, company, news, sure, good, bad]
+// sure: 1 confirmed, 0 estimated, 2 a deadline (the news can come earlier). Checked against company or government statements
+const DEAL=['The deal closes on time and brings the savings that were promised.','The deal is delayed, or costs more than planned.'],
+VOTE=['Shareholders say yes, and the deal moves ahead.','They say no or the vote is delayed, so the deal may fail.'],
+DRUG=['The FDA approves it. New sales can start, and the stock can jump.','The FDA rejects it or asks for more data. The stock can fall sharply.'],
+BOSS=['The new CEO sets a clear plan that investors like.','Investors worry about a change of direction.'];
 const A=[
+['2027-01-01','','EQH','Equitable and Corebridge','Merger expected to close',0,...DEAL],
+['2027-01-01','','SYK','Stryker','New CEO takes over',1,...BOSS],
+['2027-01-01','','GD','General Dynamics','New CEO takes over',1,...BOSS],
+['2027-01-01','','CW','Curtiss-Wright','New CEO takes over',1,...BOSS],
+['2027-01-01','','@shock','Furniture and cabinet makers','US import tariff goes up',0,'The rise is postponed again, so costs stay lower.','The tariff goes up, so imported goods cost more.'],
 ['2027-01-02','','TSLA','Tesla','Fourth-quarter car deliveries',0,'More than about 477,000 cars. It would show demand is strong.','Fewer than about 477,000 cars. It would show demand is weak.'],
+['2027-01-04','','OLN','Olin and Huntsman','Merger expected to close',0,...DEAL],
 ['2027-01-05','13:00','AMD','AMD','CES product event',1,'New AI or PC chips that beat what buyers expected.','Nothing new, or a launch that is delayed.'],
 ['2027-01-05','18:00','INTC','Intel','CES product event',1,'Strong new chips or a new large customer.','Weak products or delays in its new chips.'],
-['2027-01-05','','NVDA','Nvidia','CES event',0,'New AI products or strong orders.','No new products, or fresh worries about export limits.']];
+['2027-01-05','','NVDA','Nvidia','CES event',0,'New AI products or strong orders.','No new products, or fresh worries about export limits.'],
+['2027-01-06','09:00','BWIN','Baldwin Insurance','Shareholder vote on merger',1,...VOTE],
+['2027-01-10','','@shock','S&P 500, Nasdaq, Dow','US-China trade truce ends unless extended',2,'The truce is extended. Trade and supplies carry on as now.','The truce ends. Higher tariffs and export limits can return.'],
+['2027-01-11','','D','Dominion and NextEra','Virginia decides on their merger',2,'Virginia approves it, which clears a big hurdle.','Virginia rejects it or sets strict conditions.'],
+['2027-01-12','08:30','BRZE','Braze','Vote on sale to Salesforce',1,...VOTE],
+['2027-01-21','','DYN','Dyne Therapeutics','FDA decision on z-rostudirsen',2,...DRUG],
+['2027-01-25','','SGRY','Surgery Partners','Shareholder vote on merger',1,...VOTE],
+['2027-01-25','10:00','@shock','S&P 500, Nasdaq, Dow','Hearing on new US tariffs for 14 economies',1,'Signs that the tariffs will be lower or later than planned.','Signs that tariffs of 15% to 35% will go ahead.'],
+['2027-01-28','','INSM','Insmed','FDA decision on Arikayce',2,...DRUG],
+['2027-01-29','','PRAX','Praxis Precision Medicines','FDA decision on ulixacaltamide',2,...DRUG],
+['2027-02-01','','AGIO','Agios','FDA decision on mitapivat',2,...DRUG],
+['2027-02-02','','GILD','Gilead Sciences','FDA decision on weekly Yeztugo pill',2,...DRUG],
+['2027-02-04','','BBIO','BridgeBio','FDA decision on infigratinib',2,...DRUG],
+['2027-02-27','','CGEM','Cullinan Therapeutics','FDA decision on zipalertinib',2,...DRUG],
+['2027-02-28','','VRTX','Vertex','FDA decision on povetacicept',2,...DRUG],
+['2027-02-28','','BMRN','BioMarin','FDA decision on Voxzogo',2,...DRUG],
+['2027-03-10','','NTLA','Intellia','FDA decision on lonvo-z',2,...DRUG],
+['2027-03-29','','AMZN','Amazon','US antitrust trial starts',0,'The court leans toward Amazon, or the case is settled.','The court leans toward the government, which wants big changes.'],
+['2027-05-12','','BLTE','Belite Bio','FDA decision on tinlarebant',2,...DRUG]];
 const SEC={
 bank:['More lending, higher interest income or busy trading and deal-making.','More unpaid loans, lower interest income or fewer deals.'],
 card:['People spending more on cards and paying on time.','Weaker spending or more unpaid card bills.'],
@@ -339,19 +339,32 @@ const HI={
 'US economic news that moves the indexes. It updates by itself.':'अमेरिका की आर्थिक खबरें, जो इंडेक्स को हिलाती हैं। यह अपने आप अपडेट होता है और अंग्रेज़ी में है।',
 'Arrows show what may happen, not what will. Prices can move the other way, so don’t trade on this alone.':'तीर बताते हैं कि क्या हो सकता है, यह पक्का नहीं है। भाव उल्टी तरफ़ भी जा सकता है, इसलिए सिर्फ़ इसे देखकर ट्रेड न करें।',
 'Loading. This needs the internet.':'खुल रहा है। इसके लिए इंटरनेट चाहिए।','Calendar by TradingView':'कैलेंडर TradingView का है',
-'The calendar could not load. Check the internet, then tap Live calendar again.':'कैलेंडर नहीं खुला। इंटरनेट देखें, फिर लाइव कैलेंडर दोबारा दबाएँ।',
 'Goods trade balance':'सामान का व्यापार घाटा','Trade balance':'व्यापार घाटा','Chicago PMI':'शिकागो PMI (कारोबार का हाल)','Fed meeting minutes':'फेड बैठक का ब्योरा','Weekly jobless claims':'बेरोज़गारी भत्ते के साप्ताहिक दावे',
 'ISM manufacturing PMI':'ISM मैन्युफैक्चरिंग PMI (कारखानों का हाल)','ISM services PMI':'ISM सर्विसेज़ PMI (सेवा कारोबार का हाल)','JOLTS job openings':'JOLTS खाली नौकरियाँ','ADP employment':'ADP रोज़गार के आँकड़े',
 'Non-farm payrolls':'नॉन-फार्म पेरोल (नई नौकरियाँ)','Unemployment rate':'बेरोज़गारी दर','Non-farm payrolls and unemployment':'नॉन-फार्म पेरोल और बेरोज़गारी दर','Michigan consumer sentiment':'मिशिगन ग्राहक भरोसा सूचकांक',
 'CPI inflation':'CPI महंगाई','PPI wholesale inflation':'PPI थोक महंगाई','Retail sales':'खुदरा बिक्री','Fed interest rate decision':'फेड का ब्याज दर पर फैसला','GDP (Q4) and PCE inflation':'GDP (चौथी तिमाही) और PCE महंगाई',
 'GDP (second estimate) and PCE inflation':'GDP (दूसरा अनुमान) और PCE महंगाई','Employment cost index':'वेतन लागत सूचकांक',
 'Fourth-quarter car deliveries':'चौथी तिमाही में कारों की डिलीवरी','CES product event':'CES में नए प्रोडक्ट का इवेंट','CES event':'CES इवेंट',
+'By this date, can come earlier':'इस तारीख तक, खबर पहले भी आ सकती है',
+'Merger expected to close':'विलय पूरा होने की उम्मीद','New CEO takes over':'नए CEO काम संभालेंगे','US import tariff goes up':'अमेरिका का आयात टैरिफ बढ़ेगा','Furniture and cabinet makers':'फर्नीचर और कैबिनेट कंपनियाँ',
+'Shareholder vote on merger':'विलय पर शेयरधारकों का वोट','Vote on sale to Salesforce':'Salesforce को बिकने पर शेयरधारकों का वोट','US-China trade truce ends unless extended':'अमेरिका-चीन व्यापार समझौता खत्म, अगर बढ़ाया न गया',
+'Virginia decides on their merger':'विलय पर वर्जीनिया का फैसला','Hearing on new US tariffs for 14 economies':'भारत समेत 14 अर्थव्यवस्थाओं पर नए टैरिफ की सुनवाई','US antitrust trial starts':'एकाधिकार के मुकदमे की सुनवाई शुरू',
+'The deal closes on time and brings the savings that were promised.':'सौदा समय पर पूरा हो और वादे के मुताबिक बचत हो।','The deal is delayed, or costs more than planned.':'सौदा टल जाए, या खर्च ज़्यादा हो।',
+'Shareholders say yes, and the deal moves ahead.':'शेयरधारक हाँ कहें और सौदा आगे बढ़े।','They say no or the vote is delayed, so the deal may fail.':'वे मना करें या वोट टले, तो सौदा टूट सकता है।',
+'The FDA approves it. New sales can start, and the stock can jump.':'FDA मंज़ूरी दे। नई बिक्री शुरू हो सकती है और शेयर उछल सकता है।','The FDA rejects it or asks for more data. The stock can fall sharply.':'FDA नामंज़ूर करे या और डेटा माँगे। शेयर तेज़ी से गिर सकता है।',
+'The new CEO sets a clear plan that investors like.':'नए CEO ऐसी साफ़ योजना दें जो निवेशकों को पसंद आए।','Investors worry about a change of direction.':'निवेशकों को कंपनी की दिशा बदलने की चिंता हो।',
+'The rise is postponed again, so costs stay lower.':'बढ़ोतरी फिर टल जाए, तो लागत कम रहेगी।','The tariff goes up, so imported goods cost more.':'टैरिफ बढ़े, तो बाहर से आया माल महंगा होगा।',
+'The truce is extended. Trade and supplies carry on as now.':'समझौता बढ़ जाए। व्यापार और सप्लाई पहले जैसी चले।','The truce ends. Higher tariffs and export limits can return.':'समझौता खत्म हो। ऊँचे टैरिफ और निर्यात पर रोक लौट सकती है।',
+'Virginia approves it, which clears a big hurdle.':'वर्जीनिया मंज़ूरी दे, जिससे बड़ी रुकावट हटेगी।','Virginia rejects it or sets strict conditions.':'वर्जीनिया मना करे या सख्त शर्तें लगाए।',
+'Signs that the tariffs will be lower or later than planned.':'इशारा मिले कि टैरिफ कम होंगे या देर से लगेंगे।','Signs that tariffs of 15% to 35% will go ahead.':'इशारा मिले कि 15% से 35% टैरिफ लगेंगे।',
+'The court leans toward Amazon, or the case is settled.':'अदालत Amazon की तरफ़ झुके, या समझौता हो जाए।','The court leans toward the government, which wants big changes.':'अदालत सरकार की तरफ़ झुके, जो बड़े बदलाव चाहती है।',
+'Breaking news':'ताज़ा खबरें','Sudden news about stocks, such as lawsuits, big orders or a CEO leaving. It updates by itself.':'शेयरों की अचानक आई खबरें, जैसे मुकदमा, बड़ा ऑर्डर या CEO का जाना। यह अपने आप अपडेट होती हैं और अंग्रेज़ी में हैं।',
+'News by TradingView':'खबरें TradingView की हैं','This could not load. Check the internet, then tap the tab again.':'यह नहीं खुला। इंटरनेट देखें, फिर ऊपर वाला बटन दोबारा दबाएँ।',
 'More than about 477,000 cars. It would show demand is strong.':'करीब 4,77,000 से ज़्यादा कारें। इससे दिखेगा कि माँग मज़बूत है।','Fewer than about 477,000 cars. It would show demand is weak.':'करीब 4,77,000 से कम कारें। इससे दिखेगा कि माँग कमज़ोर है।',
 'New AI or PC chips that beat what buyers expected.':'AI या PC के नए चिप उम्मीद से बेहतर निकलें।','Nothing new, or a launch that is delayed.':'कुछ नया न हो, या लॉन्च टल जाए।',
 'Strong new chips or a new large customer.':'दमदार नए चिप या कोई नया बड़ा ग्राहक।','Weak products or delays in its new chips.':'कमज़ोर प्रोडक्ट या नए चिप में देरी।',
-'New AI products or strong orders.':'AI के नए प्रोडक्ट या मज़बूत ऑर्डर।','No new products, or fresh worries about export limits.':'कोई नया प्रोडक्ट न हो, या निर्यात पर रोक की नई चिंता।',
-'A lower price per share can attract more buyers.':'एक शेयर सस्ता होने से ज़्यादा खरीदार आ सकते हैं।','The company is not worth more, so gains can fade.':'कंपनी की कीमत नहीं बढ़ती, इसलिए तेज़ी टिक नहीं पाती।',
-'It can help the company stay listed on the exchange.':'इससे कंपनी को एक्सचेंज पर बने रहने में मदद मिल सकती है।','The share had fallen a lot, and new share sales may follow.':'शेयर पहले ही बहुत गिर चुका है, और कंपनी नए शेयर बेच सकती है।'};
+'New AI products or strong orders.':'AI के नए प्रोडक्ट या मज़बूत ऑर्डर।','No new products, or fresh worries about export limits.':'कोई नया प्रोडक्ट न हो, या निर्यात पर रोक की नई चिंता।',};
+
 const HR={
 infl:['उम्मीद से कम। फेड के पास दरें बढ़ाने की वजह कम होगी।','उम्मीद से ज़्यादा। फेड दरें बढ़ा सकता है, जिससे शेयरों को नुकसान होता है।'],
 jobs:['अनुमान के करीब। अर्थव्यवस्था स्थिर है और दरें बढ़ाना ज़रूरी नहीं।','बहुत ज़्यादा हो तो दरें बढ़ सकती हैं। बहुत कम हो तो मंदी का इशारा है।'],
@@ -382,7 +395,7 @@ for(const k in HR)(FX[k]||SEC[k]).forEach((s,i)=>HI[s]=HR[k][i]);
 let lang='en';try{if(localStorage.getItem('lang')==='hi')lang='hi'}catch{}
 const tr=s=>lang==='hi'?HI[s]||s:s;
 const newsName=s=>{if(lang!=='hi')return s;if(HI[s])return HI[s];
- let m=s.match(/^Share split, ([\d.]+)-for-([\d.]+)$/);if(m)return `शेयर स्प्लिट, ${m[2]} पुराने शेयर के बदले ${m[1]} नए`.replace(/ 1 नए$/,' 1 नया');
+ let m=s.match(/^FDA decision on (.*)$/);if(m)return m[1]+' पर FDA का फैसला';
  m=s.match(/^(.*) \((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)$/);return m?`${tr(m[1])} (${{Jan:'जनवरी',Feb:'फ़रवरी',Mar:'मार्च',Apr:'अप्रैल',May:'मई',Jun:'जून',Jul:'जुलाई',Aug:'अगस्त',Sep:'सितंबर',Oct:'अक्टूबर',Nov:'नवंबर',Dec:'दिसंबर'}[m[2]]})`:s};
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch{}paint()}
 function paint(){document.documentElement.lang=lang;for(const e of document.querySelectorAll('[data-en]'))e.textContent=tr(e.dataset.en);for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang)}
@@ -396,8 +409,7 @@ const when=(d,t)=>{if(!t)return{k:d,w:()=>tr('Time not announced'),end:+at(d,'20
 const line=l=>l.trim().split('|');
 const base=[
 ...E.map(([d,t,n,f,p,r,h])=>({...when(d,t),ix:r,n:'S&P 500, Nasdaq, Dow',news:n,ok:1,o:h?0:2,g:FX[r][0],b:FX[r][1]})),
-...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),t:tk,n,news,ok,o:1,g,b})),
-...P.split('\n').map(line).map(([d,t,n,r])=>{const[a,b]=r.split(':'),up=+a>+b;return{...when(yr(d),'09:30'),t,n,news:`Share split, ${a}-for-${b}`,ok:1,o:4,g:up?'A lower price per share can attract more buyers.':'It can help the company stay listed on the exchange.',b:up?'The company is not worth more, so gains can fade.':'The share had fallen a lot, and new share sales may follow.'}})];
+...A.map(([d,t,tk,n,news,ok,g,b])=>({...when(d,t),...(tk[0]==='@'?{ix:tk.slice(1),o:0}:{t:tk,o:1}),n,news,ok,g,b}))];
 // Company results: saved list, refreshed from the free OhEarningsCal feed (S&P 500 and Nasdaq-100, about 30 days ahead)
 const FEED=['sp500','nasdaq100'].map(n=>`https://earnings.beavern.com/ics/${n}.ics`);
 const IND=[['chip',/semiconductor/i],['soft',/software|internet|computer (services|programming)|advertising|data processing/i],['bank',/bank|savings/i],['health',/pharma|biotech|medical|health|hospital|surgical|drug/i],['oil',/oil|gas production|petrol|coal/i],['air',/air freight|airline|passenger/i],['util',/electric util|power gen|natural gas dist|water supply/i],['def',/aerospace|military|defen/i],['tel',/telecom|cable|broadcast/i],['home',/real estate|homebuild|building operators/i],['auto',/auto manu|motor vehicle/i],['shop',/retail|store|restaurant|food|beverage|apparel|hotel|consumer|package goods|distillers/i],['fin',/insur|invest|finance|asset manage/i],['ind',/industrial|machinery|metal|steel|chemical|construction|railroad|truck|electrical|container/i]];
@@ -418,7 +430,7 @@ async function refresh(){if(Date.now()-tried<36e5)return;tried=Date.now();
   try{localStorage.setItem('feed1',JSON.stringify({f:feed,s:stamp}))}catch{}build();draw()}catch{tried=Date.now()-33e5}}
 const PAL=['#1e5fd0','#b3261e','#0d7a5f','#6a3fc4','#8a4b08','#a3286b','#0b6f8a','#4a5568'];
 const icon=v=>{if(v.ix)return `<span class="lg" style="background:${K[v.ix].c}" aria-hidden="true"><svg viewBox="0 0 24 24">${K[v.ix].s}</svg></span>`;let h=0;for(const c of v.t)h=(h*31+c.charCodeAt(0))>>>0;return `<span class="lg" style="background:${PAL[h%8]};font-size:${v.t.length>4?12:v.t.length>3?14:v.t.length>2?16:20}px" aria-hidden="true">${esc(v.t)}</span>`};
-const item=v=>`<div class="it"><div class="hd">${icon(v)}<div><h3>${esc(v.n)}</h3><p class="nw">${esc(newsName(v.news))}</p><p class="tm">${v.w()}${v.ok?'':(lang==='hi'?', ':'. ')+tr('Estimated date')}</p></div></div><div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
+const item=v=>`<div class="it"><div class="hd">${icon(v)}<div><h3>${esc(tr(v.n))}</h3><p class="nw">${esc(newsName(v.news))}</p><p class="tm">${v.ok===2?tr('By this date, can come earlier'):v.w()}${v.ok?'':(lang==='hi'?', ':'. ')+tr('Estimated date')}</p></div></div><div class="ef"><b class="up" role="img" aria-label="${tr('May go up if')}">▲</b><span>${esc(tr(v.g))}</span><b class="dn" role="img" aria-label="${tr('May go down if')}">▼</b><span>${esc(tr(v.b))}</span></div></div>`;
 const open=new Set(),MAX=8;let last='';
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),end=day(DAYS),G=new Map([[d0,[]],[d1,[]]]);
  for(const v of all.filter(v=>v.end>now&&v.k<=end).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
@@ -432,13 +444,14 @@ function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0)
   :(stamp?`S&P 500 and Nasdaq-100 result dates updated ${nice(key(new Date(stamp)),{day:'numeric',month:'long'})}, from OhEarningsCal. Other dates`:'Dates')+` checked on ${nice(UPDATED,{day:'numeric',month:'long',year:'numeric'})}.${age>10?' This is getting old, so some dates may have changed or be missing.':' Companies can still change them.'}`}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);draw()}};paint();
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){open.add(b.dataset.k);draw()}};
-// Live economic calendar: TradingView's free widget, no key or account. Reloads after 30 minutes.
-let at0=0;const say=s=>{$('lm').dataset.en=s;$('lm').textContent=tr(s)};
-function live(){if(Date.now()-at0<18e5)return;at0=Date.now();const w=$('wg'),c=document.createElement('div'),d=document.createElement('div'),s=document.createElement('script');c.className='tradingview-widget-container';c.style.height='100%';d.className='tradingview-widget-container__widget';
- s.src='https://s3.tradingview.com/external-embedding/embed-widget-events.js';s.async=true;s.textContent=JSON.stringify({colorTheme:'dark',isTransparent:true,locale:'en',countryFilter:'us',importanceFilter:'0,1',width:'100%',height:'100%'});
- s.onload=()=>say('Calendar by TradingView');s.onerror=()=>{at0=0;say('The calendar could not load. Check the internet, then tap Live calendar again.')};c.append(d,s);w.replaceChildren(c)}
+// Live tabs: TradingView's free widgets, no key or account. Each reloads after 30 minutes
+const LIVE={live:{w:'events',by:'Calendar by TradingView',c:{countryFilter:'us',importanceFilter:'0,1'}},hot:{w:'timeline',by:'News by TradingView',c:{feedMode:'market',market:'stock',displayMode:'regular'}}};
+function live(id){const L=LIVE[id];if(!L||Date.now()-(L.at||0)<18e5)return;L.at=Date.now();
+ const lm=$(id).querySelector('.lm'),say=s=>{lm.dataset.en=s;lm.textContent=tr(s)},c=document.createElement('div'),d=document.createElement('div'),s=document.createElement('script');c.className='tradingview-widget-container';c.style.height='100%';d.className='tradingview-widget-container__widget';
+ s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${L.w}.js`;s.async=true;s.textContent=JSON.stringify({colorTheme:'dark',isTransparent:true,locale:'en',width:'100%',height:'100%',...L.c});
+ s.onload=()=>say(L.by);s.onerror=()=>{L.at=0;say('This could not load. Check the internet, then tap the tab again.')};c.append(d,s);$(id).querySelector('.wg').replaceChildren(c)}
 let view='news';
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('seg').children)x.setAttribute('aria-pressed',x===b);$('news').hidden=view!=='news';$('live').hidden=view!=='live';if(view==='live')live()};
-setInterval(()=>{if(view==='live'&&!document.hidden)live()},6e4);
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('seg').children){x.setAttribute('aria-pressed',x===b);$(x.dataset.v).hidden=x!==b}live(view)};
+setInterval(()=>{if(!document.hidden)live(view)},6e4);
 draw();refresh();setInterval(()=>{draw();if(!document.hidden)refresh()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();refresh()}});
 }</script></body></html>
