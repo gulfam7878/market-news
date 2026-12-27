@@ -271,7 +271,7 @@ const S=`12-29|TAYD|Taylor Devices|0.94|E
 02-12|MRNA|Moderna|-2.20|E
 03-03|NVDA|Nvidia||E`;
 const T={JPM:'06:45',MS:'07:30',C:'08:00',GS:'07:30',NFLX:'16:01',COF:'16:05',TMUS:'16:05',STZ:'a',AAPL:'a',MSFT:'a',TSLA:'a',META:'a',GOOGL:'a',AMZN:'a',NVDA:'a',AMD:'a',PLTR:'a'};
-const BIG=new Set('JPM BAC GS MS C WFC NFLX TSLA MSFT META AAPL GOOGL AMZN NVDA AMD INTC V MA UNH JNJ XOM LLY PLTR IBM BA WMT DIS COIN KO QCOM'.split(' '));
+const BIG=new Set('JPM BAC GS MS C WFC NFLX TSLA MSFT META AAPL GOOGL AMZN NVDA AMD INTC V MA UNH JNJ XOM LLY PLTR IBM BA WMT DIS COIN KO QCOM GM T F GE PG AXP CAT CVX MRK ABBV HD MCD NKE PEP COST AVGO MU ORCL CRM ADBE UBER VZ TMUS CMCSA PFE LMT RTX HON UPS FDX SBUX DAL'.split(' '));
 // Other announcements: [date, New York time, ticker or @kind, company, news, sure, good, bad]
 // sure: 1 day stated by the company or government, 0 only a guess (not shown), 2 a deadline (the news can come earlier). Checked against company or government statements
 const DEAL=['The deal closes on time and brings the savings that were promised.','The deal is delayed, or costs more than planned.'],
@@ -585,14 +585,14 @@ const item=v=>`<div class="it"><div class="hd">${icon(v)}<div>${v.mk?`<h3>${esc(
 // Filter buttons: 1 small, 2 medium, 3 big, 4 can surprise, 0 everything. Index news counts if any of its three indexes has that mark
 let flt=0;const hit=v=>!flt||(flt===4?!!shock(v):v.mk?ISIZE[bare(v.news)].includes(flt)||(TOUCH[v.news]||[]).some(x=>x[2]===flt):size(v)===flt);
 $('key').onclick=e=>{const b=e.target.closest('button');if(!b)return;flt=flt===+b.dataset.f?0:+b.dataset.f;for(const x of $('key').querySelectorAll('button'))x.setAttribute('aria-pressed',+x.dataset.f===flt);draw()};
-const open=new Set(),MAX=8;let last='',lastPg='';
+let last='',lastPg='';
 let page=0;
 function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0),d1=day(1),from=day(page*DAYS),end=day(page*DAYS+DAYS-1),G=new Map(flt||page?[]:[[d0,[]],[d1,[]]]);
  for(const v of all.filter(v=>v.ok&&hit(v)&&v.end>now&&v.k<=end&&(!page||v.k>=from)).sort((a,b)=>a.k.localeCompare(b.k)||a.o-b.o||(a.s||9e15)-(b.s||9e15))){const k=v.k<d0?d0:v.k;if(!G.has(k))G.set(k,[]);G.get(k).push(v)}
  const nice=(k,o)=>ist(o,new Date(k+'T12:00:00+05:30'));
  $('sub').textContent=lang==='hi'?`${nice(from,{day:'numeric',month:'short'})} से ${nice(end,{day:'numeric',month:'short'})} तक, भारतीय समय`:`${nice(from,{day:'numeric',month:'short'})} to ${nice(end,{day:'numeric',month:'short'})}, Indian time`;
- const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'}),s=open.has(k)||a.length<=MAX+1?a:a.slice(0,MAX);
-  return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${s.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>${s.length<a.length?`<button class="gl" data-k="${k}">${lang==='hi'?`${a.length-s.length} और दिखाएँ`:`Show ${a.length-s.length} more`}</button>`:''}`}).join('')||`<p class="none">${tr('No such news on this page. Try the next one.')}</p>`;
+ const h=[...G].map(([k,a])=>{const full=nice(k,{weekday:'long',day:'numeric',month:'short'});
+  return `<h2>${k===d0?`${tr('Today')}<span>${full}</span>`:k===d1?`${tr('Tomorrow')}<span>${full}</span>`:full}</h2><div class="gl">${a.map(item).join('')||'<p class="none">'+tr('No scheduled news.')+'</p>'}</div>`}).join('')||`<p class="none">${tr('No such news on this page. Try the next one.')}</p>`;
  if(h!==last)$('list').innerHTML=last=h;
  const pg=`<button class="gl nx" data-p="${page-1}" aria-label="${tr('Previous page')}"${page?'':' disabled'}>${tr('Back')}</button>${Array.from({length:PAGES},(_,i)=>`<button class="gl" data-p="${i}" aria-label="${tr('Page')} ${i+1}"${i===page?' aria-current="page"':''}>${i+1}</button>`).join('')}<button class="gl nx" data-p="${page+1}" aria-label="${tr('Next page')}"${page<PAGES-1?'':' disabled'}>${tr('Next')}</button>`;
  if(pg!==lastPg)$('pg').innerHTML=lastPg=pg;
@@ -600,7 +600,6 @@ function draw(){const now=Date.now(),day=n=>key(new Date(now+n*864e5)),d0=day(0)
  $('old').textContent=hi?(L?`ये अपने आप अपडेट होती हैं: ${L}। `:'')+`बाकी तारीखें, जैसे वोट, टैरिफ और इवेंट, ${ck} को जाँची गईं और खुद अपडेट नहीं होतीं।`:(L?`These update by themselves: ${L}. `:'')+`Other dates, such as votes, tariffs and events, were checked on ${ck} and do not update by themselves.`}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);draw()}};paint();
 $('pg').onclick=e=>{const b=e.target.closest('button');if(!b)return;page=+b.dataset.p;draw();$('pg').querySelector('[aria-current]').focus({preventScroll:true});scrollTo(0,0)};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){open.add(b.dataset.k);draw()}};
 // Live tabs: TradingView's free widgets, no key or account. Each reloads after 30 minutes
 const LIVE={live:{w:'events',by:'Calendar by TradingView',c:{countryFilter:'us',importanceFilter:'0,1'}},hot:{w:'timeline',by:'News by TradingView',c:{feedMode:'market',market:'stock',displayMode:'regular'}}};
 function live(id){const L=LIVE[id];if(!L||Date.now()-(L.at||0)<18e5)return;L.at=Date.now();
