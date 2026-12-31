@@ -1,23 +1,7 @@
 {
- "read_on": "2026-12-30",
+ "read_on": "2026-12-31",
  "source": "SEC EDGAR full-text search",
  "events": [
-  {
-   "kind": "ceo",
-   "date": "2026-12-31",
-   "ticker": "ALGN",
-   "company": "Align Technology",
-   "filed": "2026-10-28",
-   "filing": "0001097149-26-000078"
-  },
-  {
-   "kind": "close",
-   "date": "2026-12-31",
-   "ticker": "HOWL",
-   "company": "Werewolf Therapeutics",
-   "filed": "2026-12-14",
-   "filing": "0001193125-26-495909"
-  },
   {
    "kind": "close",
    "date": "2027-01-01",
