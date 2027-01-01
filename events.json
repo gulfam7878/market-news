@@ -1,71 +1,7 @@
 {
- "read_on": "2026-12-31",
+ "read_on": "2027-01-01",
  "source": "SEC EDGAR full-text search",
  "events": [
-  {
-   "kind": "close",
-   "date": "2027-01-01",
-   "ticker": "CRBD",
-   "company": "Corebridge Financial",
-   "filed": "2026-12-21",
-   "filing": "0001140361-26-048932"
-  },
-  {
-   "kind": "close",
-   "date": "2027-01-01",
-   "ticker": "CRTO",
-   "company": "Criteo S.A.",
-   "filed": "2026-12-29",
-   "filing": "0001628280-26-081354"
-  },
-  {
-   "kind": "close",
-   "date": "2027-01-01",
-   "ticker": "EQH",
-   "company": "Equitable",
-   "filed": "2026-12-21",
-   "filing": "0000950142-26-003343"
-  },
-  {
-   "kind": "ceo",
-   "date": "2027-01-01",
-   "ticker": "EXR",
-   "company": "Extra Space Storage",
-   "filed": "2026-08-24",
-   "filing": "0001289490-26-000058"
-  },
-  {
-   "kind": "ceo",
-   "date": "2027-01-01",
-   "ticker": "GD",
-   "company": "General Dynamics",
-   "filed": "2026-12-04",
-   "filing": "0001193125-26-488476"
-  },
-  {
-   "kind": "ceo",
-   "date": "2027-01-01",
-   "ticker": "GIS",
-   "company": "General Mills",
-   "filed": "2026-09-30",
-   "filing": "0001628280-26-063892"
-  },
-  {
-   "kind": "ceo",
-   "date": "2027-01-01",
-   "ticker": "STLD",
-   "company": "Steel Dynamics",
-   "filed": "2026-08-18",
-   "filing": "0001104659-26-098390"
-  },
-  {
-   "kind": "ceo",
-   "date": "2027-01-01",
-   "ticker": "SYK",
-   "company": "Stryker Corporation",
-   "filed": "2026-10-06",
-   "filing": "0001193125-26-414956"
-  },
   {
    "kind": "ceo",
    "date": "2027-01-04",
